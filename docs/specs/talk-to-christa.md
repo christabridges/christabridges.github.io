@@ -366,9 +366,9 @@ New binary asset (supplied separately).
 3. Add the `talk`/`ask`/`chat`/`project` commands (including the `everything`/`all` topic) plus the `cv` and `whoami`/`about` shortcuts to `TARDISConsoleRoom.cs` using `Room[...]` (§6.1).
 4. Add `window.downloadFile` to `wwwroot/scripts/openInNewTab.js` (§5.2).
 5. Add the CV PDF at `wwwroot/cv/christa-bridges-cv.pdf` (§5.1).
-6. Add the `MyCorner.Tests` NUnit project and the unit tests covering the command/topic matrix (§12.1-§12.2).
+6. Add the `MyCorner.Tests` NUnit project and the unit tests covering the command/topic matrix, using the `WhenUsing...`/`And...`/`Then...` layout (§12.1-§12.2).
 7. Extend the focused E2E coverage in `tests/e2e` (§12.3).
-8. Update `AGENTS.md` to document the new unit test project/command (it currently says there is no test project).
+8. Update `AGENTS.md` to document the new unit test project/command (it currently says there is no test project) and the `WhenUsing...`/`And...`/`Then...` convention.
 9. Build: `dotnet build MyCorner/MyCorner.csproj`.
 10. Run unit tests: `dotnet test MyCorner.Tests/MyCorner.Tests.csproj`.
 11. Run E2E tests: `cd tests/e2e && npx playwright test`.
@@ -427,6 +427,10 @@ E2E is intentionally limited because browser tests are slower and the unit layer
 - Target framework: `net10.0`
 - Project reference: `../MyCorner/MyCorner.csproj`
 - Solution: add the test project to `MyCorner.sln`
+- Layout convention:
+  - Tests live in a `WhenUsing...` folder, e.g. `MyCorner.Tests/WhenUsingTalkCommands/`.
+  - Each `And...` file covers one behaviour area, e.g. `AndTalkingAboutTopics.cs`, `AndDownloadingTheCv.cs`.
+  - Each test method starts with `Then` and states the expected outcome, e.g. `ThenItPrintsTheSkills`.
 - Test doubles:
   - A recording `IJSRuntime` fake that captures `downloadFile` identifier/arguments.
   - The app's real resx (`TardisConsoleRoom.resx` and `ChristaProfileResources.resx`) via `IStringLocalizerFactory` so assertions use localized values, or a deterministic test localizer if the real factory is impractical. A deterministic localizer must implement `GetAllStrings(includeParentCultures: true)` with the profile keys, otherwise `ChristaProfile`'s discovery returns empty collections.
@@ -439,30 +443,46 @@ E2E is intentionally limited because browser tests are slower and the unit layer
 
 ### 12.2 Unit test cases (required)
 
-Cover the full command/topic matrix:
+All files live under `MyCorner.Tests/WhenUsingTalkCommands/`. Each `And*.cs` file groups one behaviour area.
 
-- `Talk_NoArgs_ReturnsIntroMenu` — `talk`/`ask`/`chat` print the intro/menu.
-- `Talk_TopicChrista_ReturnsIntroMenu` — `christa` under `talk`/`ask`/`chat` prints the intro.
-- `Talk_History_ReturnsWorkHistory` — `history`/`work`/`experience`/`jobs`/`career` under `talk`/`ask`/`chat` print the work-history content.
-- `Talk_Skills_ReturnsSkills` — `skills`/`tech`/`stack`/`technologies` under each verb print the skills content.
-- `Talk_SoftSkills_ReturnsSoftSkills` — `softskills`/`soft`/`interpersonal` under each verb print the soft-skills content.
-- `Talk_Volunteering_ReturnsVolunteering` — `volunteering`/`volunteer`/`community` under each verb print the volunteering content.
-- `Talk_Project_ReturnsCurrentProject` — `project`/`current`/`working`/`wip`/`now` under each verb print the current-project response.
-- `Talk_Cv_ReturnsCvMessage` — `cv`/`resume`/`download` under each verb print the CV message.
-- `Talk_Cv_TriggersDownload` — each CV alias invokes `downloadFile` with `ChristaProfile.CvPath` and `ChristaProfile.CvFileName`.
-- `Talk_Everything_ReturnsAllSections` — `everything`/`all` under each verb include work history, skills, soft skills, volunteering, current project, and the CV message.
-- `Talk_Everything_DoesNotTriggerDownload` — `talk everything` does not invoke `downloadFile`.
-- `Project_Shortcut_ReturnsCurrentProject` — `project` behaves like `talk project`.
-- `Cv_Shortcut_ReturnsCvMessageAndTriggersDownload` — top-level `cv` behaves like `talk cv`.
-- `WhoAmI_About_ReturnIntroMenu` — `whoami` and `about` behave like `talk`.
-- `Talk_UnknownTopic_ReturnsHelpfulError` — unknown topic yields the localized "I'm not sure about ..." message.
-- `Talk_UnknownTopic_EncodesInput` — an unknown topic containing HTML is echoed HTML-encoded.
-- `Talk_UsesCaseInsensitiveTopicMatching` — e.g. `TALK`, `Skills`.
-- `Help_IncludesTalkCvAndAboutCommands` — `GetLocationSpecificHelp()` includes `talk [topic]`, `cv`, `whoami`, and `about`.
-- `TalkAndShortcuts_InWorkshop_ReturnUnknownCommand` — `talk`/`ask`/`chat`, `cv`, `whoami`, and `about` are not registered in the Workshop.
-- `ChristaProfile_WorkHistory_NotEmpty` / `ChristaProfile_Skills_NotEmpty` — guard against empty content shipping.
-- `ChristaProfile_UsesLocalizedContent` — profile entries and skills match the values from `ChristaProfileResources.resx` rather than inline literals.
-- `ChristaProfile_DiscoversEntriesFromResx` — profile collection counts match the number of matching keys in the resx, proving content is discovered rather than enumerated in code.
+**`AndTalkingAboutTopics.cs`**
+- `ThenItPrintsTheIntroMenu` — `talk`/`ask`/`chat` with no args print the intro/menu.
+- `ThenTheChristaTopicPrintsTheIntroMenu` — `christa` under each verb prints the intro.
+- `ThenItPrintsTheWorkHistory` — `history`/`work`/`experience`/`jobs`/`career` under each verb print the work-history content.
+- `ThenItPrintsTheSkills` — `skills`/`tech`/`stack`/`technologies` under each verb print the skills content.
+- `ThenItPrintsTheSoftSkills` — `softskills`/`soft`/`interpersonal` under each verb print the soft-skills content.
+- `ThenItPrintsTheVolunteering` — `volunteering`/`volunteer`/`community` under each verb print the volunteering content.
+- `ThenItPrintsTheCurrentProject` — `project`/`current`/`working`/`wip`/`now` under each verb print the current-project response.
+- `ThenItMatchesTopicsCaseInsensitively` — e.g. `TALK`, `Skills`.
+
+**`AndUsingTheEverythingTopic.cs`**
+- `ThenItPrintsEverySection` — `everything`/`all` under each verb include work history, skills, soft skills, volunteering, current project, and the CV message.
+- `ThenItDoesNotTriggerADownload` — `talk everything` does not invoke `downloadFile`.
+
+**`AndDownloadingTheCv.cs`**
+- `ThenItPrintsTheCvMessage` — `cv`/`resume`/`download` under each verb print the CV message.
+- `ThenItTriggersTheCvDownload` — each CV alias invokes `downloadFile` with `ChristaProfile.CvPath` and `ChristaProfile.CvFileName`.
+- `ThenTheCvShortcutPrintsTheMessageAndTriggersTheDownload` — top-level `cv` behaves like `talk cv`.
+
+**`AndUsingShortcuts.cs`**
+- `ThenTheProjectShortcutPrintsTheCurrentProject` — `project` behaves like `talk project`.
+- `ThenTheWhoAmIAndAboutAliasesPrintTheIntroMenu` — `whoami` and `about` behave like `talk`.
+
+**`AndHandlingUnknownTopics.cs`**
+- `ThenItReportsAnUnknownTopic` — unknown topic yields the localized "I'm not sure about ..." message.
+- `ThenItEncodesUnknownTopicInput` — an unknown topic containing HTML is echoed HTML-encoded.
+
+**`AndDisplayingHelp.cs`**
+- `ThenTheHelpListsTheNewCommands` — `GetLocationSpecificHelp()` includes `talk [topic]`, `cv`, `whoami`, and `about`.
+
+**`AndUsingOtherLocations.cs`**
+- `ThenTalkAndShortcutsAreUnavailableInTheWorkshop` — `talk`/`ask`/`chat`, `cv`, `whoami`, and `about` are not registered in the Workshop.
+
+**`AndAccessingTheProfile.cs`**
+- `ThenTheProfileHasWorkHistory` — work-history content is not empty.
+- `ThenTheProfileHasSkills` — technical- and soft-skill content is not empty.
+- `ThenTheProfileMatchesTheResx` — profile entries and skills match the values from `ChristaProfileResources.resx` rather than inline literals.
+- `ThenTheProfileDiscoversResxEntries` — profile collection counts match the number of matching keys in the resx, proving content is discovered rather than enumerated in code.
 
 Use parameterized tests (e.g. NUnit `[TestCase]`/`[TestCaseSource]`) for alias/verb combinations rather than duplicating test bodies.
 
@@ -515,10 +535,11 @@ dotnet publish MyCorner -c Release
 - [ ] `talk cv` and the top-level `cv` shortcut print a download link and trigger `downloadFile` with `ChristaProfile.CvPath` and `ChristaProfile.CvFileName`.
 - [ ] `talk everything` prints all sections (including the CV link) in one response and does not trigger the download.
 - [ ] `MyCorner.Tests/MyCorner.Tests.csproj` (NUnit) exists and contains the unit test cases listed in §12.2.
+- [ ] Unit tests use the `WhenUsing...` folder / `And...` file / `Then...` method convention.
 - [ ] `dotnet test MyCorner.Tests/MyCorner.Tests.csproj` passes.
 - [ ] `tests/e2e` Playwright suite contains the focused E2E cases listed in §12.3.
 - [ ] `cd tests/e2e && npx playwright test` passes.
-- [ ] `AGENTS.md` documents the new unit test project and command.
+- [ ] `AGENTS.md` documents the new unit test project, the test command, and the `WhenUsing...`/`And...`/`Then...` convention.
 - [ ] `dotnet build MyCorner/MyCorner.csproj` succeeds.
 - [ ] `dotnet publish MyCorner -c Release` succeeds.
 - [ ] Lighthouse CI accessibility >= 0.9 and best-practices >= 0.9 (performance >= 0.2 warn).
