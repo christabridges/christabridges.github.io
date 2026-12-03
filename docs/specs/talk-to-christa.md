@@ -107,52 +107,56 @@ namespace MyCorner.Content {
         public ChristaProfile(IStringLocalizerFactory stringLocalizerFactory) {
             var profile = stringLocalizerFactory.Create(typeof(ChristaProfileResources));
 
-            WorkHistory = new[] {
-                new WorkHistoryEntry(
-                    profile["ChristaProfile.WorkHistory.1.Role"].Value,
-                    profile["ChristaProfile.WorkHistory.1.Organisation"].Value,
-                    profile["ChristaProfile.WorkHistory.1.Period"].Value,
-                    profile["ChristaProfile.WorkHistory.1.Summary"].Value),
-            };
+            WorkHistory = ReadEntries(profile, "ChristaProfile.WorkHistory.",
+                (role, organisation, period, summary) =>
+                    new WorkHistoryEntry(role, organisation, period, summary));
 
-            Volunteering = new[] {
-                new VolunteeringEntry(
-                    profile["ChristaProfile.Volunteering.1.Role"].Value,
-                    profile["ChristaProfile.Volunteering.1.Organisation"].Value,
-                    profile["ChristaProfile.Volunteering.1.Period"].Value,
-                    profile["ChristaProfile.Volunteering.1.Summary"].Value),
-            };
+            Volunteering = ReadEntries(profile, "ChristaProfile.Volunteering.",
+                (role, organisation, period, summary) =>
+                    new VolunteeringEntry(role, organisation, period, summary));
 
-            Skills = new[] {
-                profile["ChristaProfile.Skills.1"].Value,
-                profile["ChristaProfile.Skills.2"].Value,
-                profile["ChristaProfile.Skills.3"].Value,
-                profile["ChristaProfile.Skills.4"].Value,
-                profile["ChristaProfile.Skills.5"].Value,
-                profile["ChristaProfile.Skills.6"].Value,
-                profile["ChristaProfile.Skills.7"].Value,
-                profile["ChristaProfile.Skills.8"].Value,
-            };
-
-            SoftSkills = new[] {
-                profile["ChristaProfile.SoftSkills.1"].Value,
-                profile["ChristaProfile.SoftSkills.2"].Value,
-                profile["ChristaProfile.SoftSkills.3"].Value,
-                profile["ChristaProfile.SoftSkills.4"].Value,
-                profile["ChristaProfile.SoftSkills.5"].Value,
-                profile["ChristaProfile.SoftSkills.6"].Value,
-            };
+            Skills = ReadList(profile, "ChristaProfile.Skills.");
+            SoftSkills = ReadList(profile, "ChristaProfile.SoftSkills.");
         }
 
         public IReadOnlyList<WorkHistoryEntry> WorkHistory { get; }
         public IReadOnlyList<VolunteeringEntry> Volunteering { get; }
         public IReadOnlyList<string> Skills { get; }
         public IReadOnlyList<string> SoftSkills { get; }
+
+        private static IReadOnlyList<string> ReadList(IStringLocalizer localizer, string prefix) {
+            return localizer.GetAllStrings(includeParentCultures: true)
+                .Where(s => s.Name.StartsWith(prefix, StringComparison.Ordinal))
+                .Where(s => int.TryParse(s.Name[prefix.Length..], out _))
+                .DistinctBy(s => s.Name, StringComparer.Ordinal)
+                .OrderBy(s => s.Name, StringComparer.Ordinal)
+                .Select(s => s.Value)
+                .ToList();
+        }
+
+        private static IReadOnlyList<T> ReadEntries<T>(
+            IStringLocalizer localizer,
+            string prefix,
+            Func<string, string, string, string, T> createEntry) {
+            return localizer.GetAllStrings(includeParentCultures: true)
+                .Where(s => s.Name.StartsWith(prefix, StringComparison.Ordinal))
+                .Select(s => s.Name[prefix.Length..].Split('.'))
+                .Where(parts => parts.Length == 2 && int.TryParse(parts[0], out _))
+                .Select(parts => parts[0])
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(n => n, StringComparer.Ordinal)
+                .Select(n => createEntry(
+                    localizer[$"{prefix}{n}.Role"].Value,
+                    localizer[$"{prefix}{n}.Organisation"].Value,
+                    localizer[$"{prefix}{n}.Period"].Value,
+                    localizer[$"{prefix}{n}.Summary"].Value))
+                .ToList();
+        }
     }
 }
 ```
 
-The `CvPath`/`CvFileName` constants stay in code because they are file paths, not localizable prose.
+`ReadList` and `ReadEntries` discover content from the resx at construction time by key prefix, so adding or removing a work-history/volunteering entry or a skill is a resx-only change. Both use `GetAllStrings(includeParentCultures: true)` so the neutral resx keys are found even when the browser culture is more specific (e.g. `en-GB`). The `CvPath`/`CvFileName` constants stay in code because they are file paths, not localizable prose.
 
 ### 4.2 Proposed resource file: `MyCorner/Resources/ChristaProfileResources.resx`
 
@@ -160,35 +164,35 @@ Add a marker class `MyCorner/Resources/ChristaProfileResources.cs` (same pattern
 
 | Key pattern | Value |
 |---|---|
-| `ChristaProfile.WorkHistory.{n}.Role` | Job title for entry `n` |
-| `ChristaProfile.WorkHistory.{n}.Organisation` | Organisation for entry `n` |
-| `ChristaProfile.WorkHistory.{n}.Period` | Dates for entry `n` |
-| `ChristaProfile.WorkHistory.{n}.Summary` | Short description for entry `n` |
-| `ChristaProfile.Volunteering.{n}.Role` | Volunteering role for entry `n` |
-| `ChristaProfile.Volunteering.{n}.Organisation` | Organisation for entry `n` |
-| `ChristaProfile.Volunteering.{n}.Period` | Dates for entry `n` |
-| `ChristaProfile.Volunteering.{n}.Summary` | Short description for entry `n` |
-| `ChristaProfile.Skills.{n}` | Technical skill `n` |
-| `ChristaProfile.SoftSkills.{n}` | Soft skill `n` |
+| `ChristaProfile.WorkHistory.{nn}.Role` | Job title for entry `nn` |
+| `ChristaProfile.WorkHistory.{nn}.Organisation` | Organisation for entry `nn` |
+| `ChristaProfile.WorkHistory.{nn}.Period` | Dates for entry `nn` |
+| `ChristaProfile.WorkHistory.{nn}.Summary` | Short description for entry `nn` |
+| `ChristaProfile.Volunteering.{nn}.Role` | Volunteering role for entry `nn` |
+| `ChristaProfile.Volunteering.{nn}.Organisation` | Organisation for entry `nn` |
+| `ChristaProfile.Volunteering.{nn}.Period` | Dates for entry `nn` |
+| `ChristaProfile.Volunteering.{nn}.Summary` | Short description for entry `nn` |
+| `ChristaProfile.Skills.{nn}` | Technical skill `nn` |
+| `ChristaProfile.SoftSkills.{nn}` | Soft skill `nn` |
 
-`{n}` starts at 1 and increases sequentially. Placeholder values are marked `TODO` in the resx so they are easy to find and replace; adding or removing an entry/skill means editing both the resx and the matching list in `ChristaProfile`.
+`{nn}` is a zero-padded number starting at `01` (`01`, `02`, `03`, …) so lexicographic key ordering matches display order. Placeholder values are marked `TODO` in the resx so they are easy to find and replace. Adding or removing an entry or skill is **resx-only**: `ChristaProfile` discovers the keys at runtime, so no C# changes are needed. Keep the zero-padding when adding new keys.
 
 Example entries:
 
 ```xml
-<data name="ChristaProfile.WorkHistory.1.Role" xml:space="preserve">
+<data name="ChristaProfile.WorkHistory.01.Role" xml:space="preserve">
   <value>Software Developer</value>
 </data>
-<data name="ChristaProfile.WorkHistory.1.Organisation" xml:space="preserve">
+<data name="ChristaProfile.WorkHistory.01.Organisation" xml:space="preserve">
   <value>TODO: Organisation</value>
 </data>
-<data name="ChristaProfile.WorkHistory.1.Period" xml:space="preserve">
+<data name="ChristaProfile.WorkHistory.01.Period" xml:space="preserve">
   <value>TODO: Period</value>
 </data>
-<data name="ChristaProfile.WorkHistory.1.Summary" xml:space="preserve">
+<data name="ChristaProfile.WorkHistory.01.Summary" xml:space="preserve">
   <value>TODO: Short summary of responsibilities and impact.</value>
 </data>
-<data name="ChristaProfile.Skills.1" xml:space="preserve">
+<data name="ChristaProfile.Skills.01" xml:space="preserve">
   <value>C# / .NET</value>
 </data>
 ```
@@ -425,7 +429,7 @@ E2E is intentionally limited because browser tests are slower and the unit layer
 - Solution: add the test project to `MyCorner.sln`
 - Test doubles:
   - A recording `IJSRuntime` fake that captures `downloadFile` identifier/arguments.
-  - The app's real resx (`TardisConsoleRoom.resx` and `ChristaProfileResources.resx`) via `IStringLocalizerFactory` so assertions use localized values, or a deterministic test localizer if the real factory is impractical.
+  - The app's real resx (`TardisConsoleRoom.resx` and `ChristaProfileResources.resx`) via `IStringLocalizerFactory` so assertions use localized values, or a deterministic test localizer if the real factory is impractical. A deterministic localizer must implement `GetAllStrings(includeParentCultures: true)` with the profile keys, otherwise `ChristaProfile`'s discovery returns empty collections.
 
 **End-to-end tests (existing Playwright Test, TypeScript)**
 - Path: `tests/e2e/`
@@ -458,6 +462,7 @@ Cover the full command/topic matrix:
 - `TalkAndShortcuts_InWorkshop_ReturnUnknownCommand` — `talk`/`ask`/`chat`, `cv`, `whoami`, and `about` are not registered in the Workshop.
 - `ChristaProfile_WorkHistory_NotEmpty` / `ChristaProfile_Skills_NotEmpty` — guard against empty content shipping.
 - `ChristaProfile_UsesLocalizedContent` — profile entries and skills match the values from `ChristaProfileResources.resx` rather than inline literals.
+- `ChristaProfile_DiscoversEntriesFromResx` — profile collection counts match the number of matching keys in the resx, proving content is discovered rather than enumerated in code.
 
 Use parameterized tests (e.g. NUnit `[TestCase]`/`[TestCaseSource]`) for alias/verb combinations rather than duplicating test bodies.
 
@@ -497,6 +502,7 @@ dotnet publish MyCorner -c Release
 
 - [ ] `MyCorner/Content/ChristaProfile.cs` exists and exposes localized work-history/volunteering/skills/soft-skills collections plus CV metadata constants (`CvPath`, `CvFileName`).
 - [ ] `MyCorner/Resources/ChristaProfileResources.resx` (with its marker class) contains all profile content, and `ChristaProfile.cs` contains no user-visible profile string literals.
+- [ ] Adding or removing a work-history/volunteering entry or skill requires only `ChristaProfileResources.resx` edits; no `ChristaProfile.cs` changes.
 - [ ] `MyCorner/Resources/TardisConsoleRoom.resx` contains the new `TardisConsoleRoom.Talk*` keys and an extended `TardisConsoleRoom.Help` value.
 - [ ] `TARDISConsoleRoom` registers `talk`/`ask`/`chat` and handles `intro`, `history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, and `everything` topics using localized strings.
 - [ ] `TARDISConsoleRoom` registers the top-level `cv` shortcut and the `whoami`/`about` aliases.
@@ -526,5 +532,5 @@ dotnet publish MyCorner -c Release
 - **Download blocking:** some browsers/contexts block programmatic downloads; mitigated by the printed anchor.
 - **Command surface growth:** adding `talk`/`ask`/`chat`, topic aliases, and the `cv`/`whoami`/`about` shortcuts increases the verb set; if it becomes unwieldy, consolidate to `talk [topic]` plus fewer top-level shortcuts.
 - **Unit test coupling:** unit tests assert against localizer/resx values; copy changes may require assertion updates. Prefer stable substrings or localizer lookups over duplicating full prose.
-- **Profile resx/code sync:** adding or removing a work-history/volunteering entry or a skill requires editing both the resx and the matching list in `ChristaProfile`; keep them in sync.
+- **Key ordering:** profile entries/lists are discovered from the resx and ordered by key name, so keep numeric suffixes zero-padded (`01`, `02`, …); unpadded keys would sort `10` before `2`. Keep keys under the documented prefixes so stray resx keys are not ignored or misread.
 - **Resx drift:** if localization is expanded to new cultures later, these new keys must be translated too (§11).
