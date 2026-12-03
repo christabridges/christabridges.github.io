@@ -11,9 +11,9 @@
 - Run dev server: `dotnet run --project MyCorner` (http://localhost:5219)
 - Publish (matches CI): `dotnet publish MyCorner -c Release`
 - Lighthouse CI (after publish): `npx @lhci/cli autorun`
-- Unit tests: no project yet; `MyCorner.Tests` (NUnit) is planned in `docs/specs/talk-to-christa.md`.
-- E2E tests: `cd tests/e2e && npx playwright test`
-- Verification today is build + E2E + Lighthouse CI.
+- Unit tests: `dotnet test MyCorner.Tests/MyCorner.Tests.csproj`
+- E2E tests: `cd tests/e2e && npm ci && npx playwright test`
+- Verification is build + unit tests + E2E + Lighthouse CI.
 
 ## Structure
 
@@ -23,6 +23,9 @@
 - `MyCorner/Locations/Location.cs`: abstract base storing command handlers; subclasses implement `RegisterLocationCommands()` and `GetLocationSpecificHelp()`.
 - `MyCorner/Locations/TARDISConsoleRoom.cs` and `Workshop.cs`: the two locations; navigation is wired manually in both directions.
 - `MyCorner/Commands/Command.cs`: `Command` record and `CommandResult`.
+- `MyCorner/Content/ChristaProfile.cs`: localized profile accessor used by the talk commands.
+- `MyCorner/Resources/`: `.resx` files (with marker classes) including `TardisConsoleRoom.resx` and `ChristaProfileResources.resx`.
+- `MyCorner.Tests/`: NUnit unit tests (`WhenUsing...` folders).
 - `tests/e2e/`: Playwright (TypeScript) E2E suite (`docs/specs/test-coverage.md`).
 
 ## Conventions / gotchas
@@ -39,5 +42,5 @@
 
 ## Definition of Done
 - Build passes
-- Unit tests (when present) and E2E tests pass
+- Unit tests and E2E tests pass
 - Lighthouse CI checks pass
