@@ -18,7 +18,7 @@ This spec adds a small, stateless conversation feature to the existing command-d
 - New `talk`/`ask`/`chat` commands available only in `TARDISConsoleRoom`.
 - Topic arguments: work history, skills, soft skills, volunteering, current project, CV download, and an `everything`/`all` overview that prints every topic in one response.
 - Top-level `cv` shortcut and `whoami`/`about` aliases in `TARDISConsoleRoom`.
-- A small content holder for structured profile data (work history entries, volunteering entries, skills lists, CV metadata).
+- A `ChristaProfile` accessor that reads structured profile content (work history, volunteering, skills, soft skills) from resx, plus CV metadata.
 - Localized response prose/help text added to `MyCorner/Resources/TardisConsoleRoom.resx` (new feature-specific keys).
 - CV asset under `wwwroot/cv/` and a browser download helper.
 - Help text updates for the TARDIS Console Room.
@@ -51,7 +51,7 @@ All interaction happens through the existing console input. Examples:
 > chat resume
 ```
 
-Christa's responses are printed as console output items (HTML allowed, rendered as `MarkupString`, consistent with existing output). Response prose comes from `TardisConsoleRoom.resx` so it follows the existing localization pattern; any dynamic/structured data (e.g. work history entries) is trusted, compile-time content defined in code.
+Christa's responses are printed as console output items (HTML allowed, rendered as `MarkupString`, consistent with existing output). Response prose comes from `TardisConsoleRoom.resx` and profile content comes from `ChristaProfileResources.resx`, so both follow the existing localization pattern; structured entries are formatted from those localized values.
 
 ### 3.1 Command inventory
 
@@ -88,55 +88,114 @@ The room description may also gain a hint (also in `TardisConsoleRoom.resx`), e.
 
 ## 4. Content model
 
-Structured profile data lives in a small static holder so it stays in one place and is easy to edit, mirroring how `Workshop` keeps its project dictionary. User-facing prose (greeting, section preambles, help text, error text, CV message) lives in `TardisConsoleRoom.resx`, consistent with the rest of the app after the `move-ui-strings-to-resx` refactor.
+All profile content — work history, volunteering, skills, and soft skills — lives in `MyCorner/Resources/ChristaProfileResources.resx`, so it follows the same localization pattern as the rest of the app. `ChristaProfile` is a small accessor that reads those keys through `IStringLocalizerFactory` and exposes typed records/lists. The talk prose (greeting, section preambles, help text, error text, CV message) lives in `TardisConsoleRoom.resx`.
 
 ### 4.1 Proposed file: `MyCorner/Content/ChristaProfile.cs`
 
 ```csharp
+using Microsoft.Extensions.Localization;
+using MyCorner.Resources;
+
 namespace MyCorner.Content {
     public record WorkHistoryEntry(string Role, string Organisation, string Period, string Summary);
     public record VolunteeringEntry(string Role, string Organisation, string Period, string Summary);
 
-    public static class ChristaProfile {
+    public class ChristaProfile {
         public const string CvPath = "cv/christa-bridges-cv.pdf";
         public const string CvFileName = "Christa-Bridges-CV.pdf";
 
-        public static IReadOnlyList<WorkHistoryEntry> WorkHistory { get; } = new[] {
-            // TODO: replace placeholders with Christa's actual CV data.
-            new WorkHistoryEntry("Software Developer", "TODO: Organisation", "TODO: Period",
-                "TODO: Short summary of responsibilities and impact."),
-        };
+        public ChristaProfile(IStringLocalizerFactory stringLocalizerFactory) {
+            var profile = stringLocalizerFactory.Create(typeof(ChristaProfileResources));
 
-        public static IReadOnlyList<VolunteeringEntry> Volunteering { get; } = new[] {
-            // TODO: replace placeholders with Christa's actual volunteering data.
-            new VolunteeringEntry("Volunteer", "TODO: Organisation", "TODO: Period",
-                "TODO: Short summary of the role and impact."),
-        };
+            WorkHistory = new[] {
+                new WorkHistoryEntry(
+                    profile["ChristaProfile.WorkHistory.1.Role"].Value,
+                    profile["ChristaProfile.WorkHistory.1.Organisation"].Value,
+                    profile["ChristaProfile.WorkHistory.1.Period"].Value,
+                    profile["ChristaProfile.WorkHistory.1.Summary"].Value),
+            };
 
-        public static IReadOnlyList<string> Skills { get; } = new[] {
-            "C# / .NET",
-            "Blazor WebAssembly",
-            "ASP.NET Core",
-            "SQL / data access",
-            "AngularJS",
-            "React",
-            "Cloud (Azure/AWS)",
-            "HTML, CSS, JavaScript",
-        };
+            Volunteering = new[] {
+                new VolunteeringEntry(
+                    profile["ChristaProfile.Volunteering.1.Role"].Value,
+                    profile["ChristaProfile.Volunteering.1.Organisation"].Value,
+                    profile["ChristaProfile.Volunteering.1.Period"].Value,
+                    profile["ChristaProfile.Volunteering.1.Summary"].Value),
+            };
 
-        public static IReadOnlyList<string> SoftSkills { get; } = new[] {
-            "Communication",
-            "Teamwork / collaboration",
-            "Problem solving",
-            "Mentoring",
-            "Adaptability",
-            "Time management",
-        };
+            Skills = new[] {
+                profile["ChristaProfile.Skills.1"].Value,
+                profile["ChristaProfile.Skills.2"].Value,
+                profile["ChristaProfile.Skills.3"].Value,
+                profile["ChristaProfile.Skills.4"].Value,
+                profile["ChristaProfile.Skills.5"].Value,
+                profile["ChristaProfile.Skills.6"].Value,
+                profile["ChristaProfile.Skills.7"].Value,
+                profile["ChristaProfile.Skills.8"].Value,
+            };
+
+            SoftSkills = new[] {
+                profile["ChristaProfile.SoftSkills.1"].Value,
+                profile["ChristaProfile.SoftSkills.2"].Value,
+                profile["ChristaProfile.SoftSkills.3"].Value,
+                profile["ChristaProfile.SoftSkills.4"].Value,
+                profile["ChristaProfile.SoftSkills.5"].Value,
+                profile["ChristaProfile.SoftSkills.6"].Value,
+            };
+        }
+
+        public IReadOnlyList<WorkHistoryEntry> WorkHistory { get; }
+        public IReadOnlyList<VolunteeringEntry> Volunteering { get; }
+        public IReadOnlyList<string> Skills { get; }
+        public IReadOnlyList<string> SoftSkills { get; }
     }
 }
 ```
 
-Response prose is added to `MyCorner/Resources/TardisConsoleRoom.resx` under new keys, for example:
+The `CvPath`/`CvFileName` constants stay in code because they are file paths, not localizable prose.
+
+### 4.2 Proposed resource file: `MyCorner/Resources/ChristaProfileResources.resx`
+
+Add a marker class `MyCorner/Resources/ChristaProfileResources.cs` (same pattern as `TardisConsoleRoom.cs`/`Workshop.cs`) and a matching `.resx`. The `Resources` suffix avoids a name clash with `MyCorner.Content.ChristaProfile` in files that import both namespaces; resx keys keep the shorter `ChristaProfile.` prefix. Keys follow the shape of the data:
+
+| Key pattern | Value |
+|---|---|
+| `ChristaProfile.WorkHistory.{n}.Role` | Job title for entry `n` |
+| `ChristaProfile.WorkHistory.{n}.Organisation` | Organisation for entry `n` |
+| `ChristaProfile.WorkHistory.{n}.Period` | Dates for entry `n` |
+| `ChristaProfile.WorkHistory.{n}.Summary` | Short description for entry `n` |
+| `ChristaProfile.Volunteering.{n}.Role` | Volunteering role for entry `n` |
+| `ChristaProfile.Volunteering.{n}.Organisation` | Organisation for entry `n` |
+| `ChristaProfile.Volunteering.{n}.Period` | Dates for entry `n` |
+| `ChristaProfile.Volunteering.{n}.Summary` | Short description for entry `n` |
+| `ChristaProfile.Skills.{n}` | Technical skill `n` |
+| `ChristaProfile.SoftSkills.{n}` | Soft skill `n` |
+
+`{n}` starts at 1 and increases sequentially. Placeholder values are marked `TODO` in the resx so they are easy to find and replace; adding or removing an entry/skill means editing both the resx and the matching list in `ChristaProfile`.
+
+Example entries:
+
+```xml
+<data name="ChristaProfile.WorkHistory.1.Role" xml:space="preserve">
+  <value>Software Developer</value>
+</data>
+<data name="ChristaProfile.WorkHistory.1.Organisation" xml:space="preserve">
+  <value>TODO: Organisation</value>
+</data>
+<data name="ChristaProfile.WorkHistory.1.Period" xml:space="preserve">
+  <value>TODO: Period</value>
+</data>
+<data name="ChristaProfile.WorkHistory.1.Summary" xml:space="preserve">
+  <value>TODO: Short summary of responsibilities and impact.</value>
+</data>
+<data name="ChristaProfile.Skills.1" xml:space="preserve">
+  <value>C# / .NET</value>
+</data>
+```
+
+### 4.3 `MyCorner/Resources/TardisConsoleRoom.resx`
+
+Response prose is added under new keys, for example:
 
 - `TardisConsoleRoom.TalkIntro` — greeting/topic menu.
 - `TardisConsoleRoom.TalkWorkHistoryHeader` — work-history preamble.
@@ -149,12 +208,12 @@ Response prose is added to `MyCorner/Resources/TardisConsoleRoom.resx` under new
 - `TardisConsoleRoom.Help` — extended to include the `talk [topic]`, `cv`, and `whoami`/`about` lines.
 - `TardisConsoleRoom.Description` — optionally extended with the `talk` hint.
 
-`WorkHistoryEntry`, `VolunteeringEntry`, skill lists, and CV constants stay in code. Formatting of structured entries into HTML can happen in `TARDISConsoleRoom` (or a small helper) using the localized preamble + `string.Join`.
+Formatting of structured entries into HTML can happen in `TARDISConsoleRoom` (or a small helper) using the localized preamble + `string.Join`.
 
 Notes:
 - Placeholders are explicitly marked `TODO` so they are easy to find and replace.
 - `everything` does not need its own resx key; it reuses the existing section strings and the CV message, joined with blank lines.
-- Only trusted compile-time data is interpolated into `MarkupString` output; user input is never interpolated except the HTML-encoded unknown topic.
+- Only trusted resx content and compile-time constants are interpolated into `MarkupString` output; user input is never interpolated except the HTML-encoded unknown topic.
 
 ## 5. CV download design
 
@@ -198,16 +257,19 @@ E2E tests should stub `window.downloadFile` via `page.addInitScript` (as the exi
 Keep the current constructor signature and localization wiring:
 
 ```csharp
+private readonly ChristaProfile profile;
+
 public TARDISConsoleRoom(IJSRuntime js, IStringLocalizerFactory stringLocalizerFactory)
     : base(js, stringLocalizerFactory) {
     this.Room = stringLocalizerFactory.Create(typeof(TardisConsoleRoom));
+    this.profile = new ChristaProfile(stringLocalizerFactory);
     Name = Room["TardisConsoleRoom.Name"].Value;
     Description = Room["TardisConsoleRoom.Description"].Value;
     this.InitialiseCommands();
 }
 ```
 
-Add `using System.Net;` and `using MyCorner.Content;`. Keep the existing `goto`/`go` registration unchanged. Register the talk commands, the `project` shortcut, and the top-level `cv`/`whoami`/`about` shortcuts alongside it, returning localized strings via `Room[...]` (and formatting structured data from `ChristaProfile` where needed):
+Add `using System.Net;` and `using MyCorner.Content;`. Keep the existing `goto`/`go` registration unchanged. Register the talk commands, the `project` shortcut, and the top-level `cv`/`whoami`/`about` shortcuts alongside it, returning localized strings via `Room[...]` (and formatting `ChristaProfile`'s localized collections where needed):
 
 ```csharp
 var talkVerbs = new[] { "talk", "ask", "chat" };
@@ -273,13 +335,13 @@ protected override string GetLocationSpecificHelp() {
 }
 ```
 
-`BuildWorkHistoryText`, `BuildSkillsText`, `BuildSoftSkillsText`, and `BuildVolunteeringText` combine the localized header with `ChristaProfile`'s structured data. `BuildEverythingText` composes every section (including `BuildCvMessage`) and deliberately does not call `downloadFile`; only `talk cv` and the `cv` shortcut call `DownloadCvAsync`. `whoami`/`about` reuse the intro string. All user-visible prose remains in resx.
+`BuildWorkHistoryText`, `BuildSkillsText`, `BuildSoftSkillsText`, and `BuildVolunteeringText` combine the localized header with `profile.WorkHistory`, `profile.Skills`, `profile.SoftSkills`, and `profile.Volunteering` respectively. `BuildEverythingText` composes every section (including `BuildCvMessage`) and deliberately does not call `downloadFile`; only `talk cv` and the `cv` shortcut call `DownloadCvAsync`. `whoami`/`about` reuse the intro string. All user-visible prose remains in resx.
 
-### 6.2 `MyCorner/Content/ChristaProfile.cs`
-New file as in §4.1 (structured data + CV constants only).
+### 6.2 `MyCorner/Content/ChristaProfile.cs` and `MyCorner/Resources/ChristaProfileResources.resx`
+New localized accessor and resource file as in §4.1-§4.2.
 
 ### 6.3 `MyCorner/Resources/TardisConsoleRoom.resx`
-Add the new `TardisConsoleRoom.Talk*` keys listed in §4.1, extend `TardisConsoleRoom.Help`, and optionally extend `TardisConsoleRoom.Description`.
+Add the new `TardisConsoleRoom.Talk*` keys listed in §4.3, extend `TardisConsoleRoom.Help`, and optionally extend `TardisConsoleRoom.Description`.
 
 ### 6.4 `MyCorner/wwwroot/scripts/openInNewTab.js`
 Add `window.downloadFile` as in §5.2.
@@ -295,8 +357,8 @@ New binary asset (supplied separately).
 
 ## 7. Migration steps
 
-1. Create `MyCorner/Content/ChristaProfile.cs` with the structured data model and placeholder content (§4.1).
-2. Add the new `TardisConsoleRoom.Talk*` keys, extend `TardisConsoleRoom.Help` with `talk`, `cv`, `whoami`, and `about`, and optionally extend `TardisConsoleRoom.Description` in `MyCorner/Resources/TardisConsoleRoom.resx` (§4.1, §6.3).
+1. Create `MyCorner/Content/ChristaProfile.cs` and `MyCorner/Resources/ChristaProfileResources.cs`/`.resx` with the localized profile accessor and placeholder content (§4.1-§4.2).
+2. Add the new `TardisConsoleRoom.Talk*` keys, extend `TardisConsoleRoom.Help` with `talk`, `cv`, `whoami`, and `about`, and optionally extend `TardisConsoleRoom.Description` in `MyCorner/Resources/TardisConsoleRoom.resx` (§4.3, §6.3).
 3. Add the `talk`/`ask`/`chat`/`project` commands (including the `everything`/`all` topic) plus the `cv` and `whoami`/`about` shortcuts to `TARDISConsoleRoom.cs` using `Room[...]` (§6.1).
 4. Add `window.downloadFile` to `wwwroot/scripts/openInNewTab.js` (§5.2).
 5. Add the CV PDF at `wwwroot/cv/christa-bridges-cv.pdf` (§5.1).
@@ -324,7 +386,7 @@ New binary asset (supplied separately).
 ## 9. Security / safety
 
 - Only the unknown topic (user input) is echoed, and it is HTML-encoded via `WebUtility.HtmlEncode`.
-- All other output comes from localized resx resources and trusted compile-time data in `ChristaProfile`, so no injection risk.
+- All other output comes from localized resx resources (including the profile content in `ChristaProfileResources.resx`) and trusted compile-time constants, so no injection risk.
 - CV link is a relative path to a same-origin static asset; no open redirect.
 - `downloadFile` only uses the provided URL/filename; both are compile-time constants in this spec.
 
@@ -339,7 +401,8 @@ New binary asset (supplied separately).
 The `move-ui-strings-to-resx` refactor has already landed on `master`, so this feature must follow it from the start:
 
 - Add all new prose/help/error/CV-message strings (including the help entries for `talk`, `cv`, `whoami`, and `about`) to `MyCorner/Resources/TardisConsoleRoom.resx` and read them through the existing `IStringLocalizer Room` field in `TARDISConsoleRoom`.
-- Keep structured profile data (`WorkHistoryEntry`, `VolunteeringEntry`, skills lists) and `CvPath`/`CvFileName` constants in `ChristaProfile.cs`.
+- Put all profile content (work history, volunteering, skills, soft skills) in `MyCorner/Resources/ChristaProfileResources.resx`; `ChristaProfile.cs` holds only the typed records/accessor and the non-localizable `CvPath`/`CvFileName` constants.
+- Do not hardcode user-visible profile strings in `ChristaProfile.cs`; the resx is the single source of truth for that content.
 - Do not add a second copy of the strings in code or introduce a second localization mechanism.
 - No new culture/language files are in scope; only add keys to the existing resource file.
 
@@ -362,7 +425,7 @@ E2E is intentionally limited because browser tests are slower and the unit layer
 - Solution: add the test project to `MyCorner.sln`
 - Test doubles:
   - A recording `IJSRuntime` fake that captures `downloadFile` identifier/arguments.
-  - The app's real resx via `IStringLocalizerFactory` so assertions use localized values, or a deterministic test localizer if the real factory is impractical.
+  - The app's real resx (`TardisConsoleRoom.resx` and `ChristaProfileResources.resx`) via `IStringLocalizerFactory` so assertions use localized values, or a deterministic test localizer if the real factory is impractical.
 
 **End-to-end tests (existing Playwright Test, TypeScript)**
 - Path: `tests/e2e/`
@@ -394,6 +457,7 @@ Cover the full command/topic matrix:
 - `Help_IncludesTalkCvAndAboutCommands` — `GetLocationSpecificHelp()` includes `talk [topic]`, `cv`, `whoami`, and `about`.
 - `TalkAndShortcuts_InWorkshop_ReturnUnknownCommand` — `talk`/`ask`/`chat`, `cv`, `whoami`, and `about` are not registered in the Workshop.
 - `ChristaProfile_WorkHistory_NotEmpty` / `ChristaProfile_Skills_NotEmpty` — guard against empty content shipping.
+- `ChristaProfile_UsesLocalizedContent` — profile entries and skills match the values from `ChristaProfileResources.resx` rather than inline literals.
 
 Use parameterized tests (e.g. NUnit `[TestCase]`/`[TestCaseSource]`) for alias/verb combinations rather than duplicating test bodies.
 
@@ -409,7 +473,7 @@ All other topic/alias/location combinations are covered at the unit level in §1
 
 ### 12.4 Testability notes
 
-- `TARDISConsoleRoom` takes `IJSRuntime` and `IStringLocalizerFactory`; unit tests can construct it directly with a recording JS fake and a localizer factory.
+- `TARDISConsoleRoom` takes `IJSRuntime` and `IStringLocalizerFactory`; unit tests can construct it directly with a recording JS fake and a localizer factory. It constructs `ChristaProfile` from the same factory, so the real `ChristaProfileResources` resx is exercised.
 - `Location.ExecuteAction` already returns `CommandResult.Failed(Common["General.CommandError"].Value)` from its catch block (`MyCorner/Locations/Location.cs`), so no bug workaround or bundled fix is needed.
 - For unit tests, prefer `ResourceManagerStringLocalizerFactory` with the app's resources so assertions reflect the actual resx values; if that setup proves brittle, use a deterministic test localizer and keep the real resx content covered by the E2E help test.
 - For the CV E2E test, stub JS interop in `page.addInitScript`: `window.downloadFile = (url, fileName) => { window.__downloads.push({ url, fileName }); };`. Assert on `window.__downloads`.
@@ -431,7 +495,8 @@ dotnet publish MyCorner -c Release
 
 ## 13. Acceptance criteria
 
-- [ ] `MyCorner/Content/ChristaProfile.cs` exists and contains the structured data model, skills/soft-skills lists, and CV metadata constants (`CvPath`, `CvFileName`).
+- [ ] `MyCorner/Content/ChristaProfile.cs` exists and exposes localized work-history/volunteering/skills/soft-skills collections plus CV metadata constants (`CvPath`, `CvFileName`).
+- [ ] `MyCorner/Resources/ChristaProfileResources.resx` (with its marker class) contains all profile content, and `ChristaProfile.cs` contains no user-visible profile string literals.
 - [ ] `MyCorner/Resources/TardisConsoleRoom.resx` contains the new `TardisConsoleRoom.Talk*` keys and an extended `TardisConsoleRoom.Help` value.
 - [ ] `TARDISConsoleRoom` registers `talk`/`ask`/`chat` and handles `intro`, `history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, and `everything` topics using localized strings.
 - [ ] `TARDISConsoleRoom` registers the top-level `cv` shortcut and the `whoami`/`about` aliases.
@@ -461,4 +526,5 @@ dotnet publish MyCorner -c Release
 - **Download blocking:** some browsers/contexts block programmatic downloads; mitigated by the printed anchor.
 - **Command surface growth:** adding `talk`/`ask`/`chat`, topic aliases, and the `cv`/`whoami`/`about` shortcuts increases the verb set; if it becomes unwieldy, consolidate to `talk [topic]` plus fewer top-level shortcuts.
 - **Unit test coupling:** unit tests assert against localizer/resx values; copy changes may require assertion updates. Prefer stable substrings or localizer lookups over duplicating full prose.
+- **Profile resx/code sync:** adding or removing a work-history/volunteering entry or a skill requires editing both the resx and the matching list in `ChristaProfile`; keep them in sync.
 - **Resx drift:** if localization is expanded to new cultures later, these new keys must be translated too (§11).
