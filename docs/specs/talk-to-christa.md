@@ -16,7 +16,7 @@ This spec adds a small, stateless conversation feature to the existing command-d
 
 ### In scope
 - New `talk`/`ask`/`chat` commands available only in `TARDISConsoleRoom`.
-- Topic arguments: work history, skills, soft skills, volunteering, current project, and CV download.
+- Topic arguments: work history, skills, soft skills, volunteering, current project, CV download, and an `everything`/`all` overview that prints every topic in one response.
 - Top-level `cv` shortcut and `whoami`/`about` aliases in `TARDISConsoleRoom`.
 - A small content holder for structured profile data (work history entries, volunteering entries, skills lists, CV metadata).
 - Localized response prose/help text added to `MyCorner/Resources/TardisConsoleRoom.resx` (new feature-specific keys).
@@ -43,6 +43,7 @@ All interaction happens through the existing console input. Examples:
 > talk
 > talk history
 > talk skills
+> talk everything
 > talk cv
 > cv
 > whoami
@@ -63,19 +64,22 @@ Christa's responses are printed as console output items (HTML allowed, rendered 
 | `talk` / `ask` / `chat` | `volunteering`, `volunteer`, `community` | Prints Christa's volunteering experience. |
 | `talk` / `ask` / `chat` | `project`, `current`, `working`, `wip`, `now` | Prints the project Christa is currently working on. |
 | `talk` / `ask` / `chat` | `cv`, `resume`, `download` | Prints a CV message with a download link and triggers a browser download of the PDF. |
+| `talk` / `ask` / `chat` | `everything`, `all` | Prints every topic (work history, skills, soft skills, volunteering, current project, and the CV link) in one response. |
 | `project` | (none) | Shortcut for `talk project`. |
 | `cv` | (none) | Shortcut for `talk cv`; prints the CV message and triggers the download. |
 | `whoami` / `about` | (none) | Alias for `talk`; prints Christa's intro/about menu. |
 | (any of the above) | anything else | Prints a friendly "I'm not sure about that" message listing the valid topics. |
 
-Topic matching is case-insensitive. Unknown topics are HTML-encoded before being echoed (see §9). All listed topics (`history`, `skills`, `softskills`, `volunteering`, `project`, `cv`) must be supported and listed consistently in `help`, the intro/menu, and acceptance criteria. The `cv`, `whoami`, and `about` shortcuts are registered in `TARDISConsoleRoom` and are not available in other locations.
+Topic matching is case-insensitive. Unknown topics are HTML-encoded before being echoed (see §9). All listed topics (`history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, `everything`) must be supported and listed consistently in `help`, the intro/menu, and acceptance criteria. The `cv`, `whoami`, and `about` shortcuts are registered in `TARDISConsoleRoom` and are not available in other locations.
+
+`everything`/`all` composes the same sections as the individual topics. It prints the CV link but does **not** trigger the browser download; only `talk cv` and the top-level `cv` shortcut download the PDF. This keeps the overview side-effect-free for visitors who just want to read.
 
 ### 3.2 Discoverability
 
 The TARDIS Console Room `help` output gains new lines (stored in `TardisConsoleRoom.resx` under `TardisConsoleRoom.Help`):
 
 ```
-- talk [topic]: Talk to Christa (topics: history, skills, softskills, volunteering, project, cv)
+- talk [topic]: Talk to Christa (topics: history, skills, softskills, volunteering, project, cv, everything)
 - cv: Download Christa's CV
 - whoami / about: Learn who Christa is
 ```
@@ -149,6 +153,7 @@ Response prose is added to `MyCorner/Resources/TardisConsoleRoom.resx` under new
 
 Notes:
 - Placeholders are explicitly marked `TODO` so they are easy to find and replace.
+- `everything` does not need its own resx key; it reuses the existing section strings and the CV message, joined with blank lines.
 - Only trusted compile-time data is interpolated into `MarkupString` output; user input is never interpolated except the HTML-encoded unknown topic.
 
 ## 5. CV download design
@@ -224,6 +229,8 @@ RegisterCommands(talkVerbs, args => {
             Task.FromResult(CommandResult.Succeeded(BuildVolunteeringText())),
         "project" or "current" or "working" or "wip" or "now" =>
             Task.FromResult(CommandResult.Succeeded(Room["TardisConsoleRoom.TalkCurrentProject"].Value)),
+        "everything" or "all" =>
+            Task.FromResult(CommandResult.Succeeded(BuildEverythingText())),
         "cv" or "resume" or "download" => DownloadCvAsync(),
         _ => Task.FromResult(CommandResult.Failed(
             Room["TardisConsoleRoom.TalkUnknownTopic", WebUtility.HtmlEncode(topic)].Value))
@@ -240,11 +247,25 @@ RegisterCommands(["whoami", "about"], _ =>
 
 private async Task<CommandResult> DownloadCvAsync() {
     await js.InvokeVoidAsync("downloadFile", ChristaProfile.CvPath, ChristaProfile.CvFileName);
-    return CommandResult.Succeeded(
-        Room["TardisConsoleRoom.TalkCvMessage",
-            ChristaProfile.CvPath,
-            ChristaProfile.CvFileName,
-            ChristaProfile.CvFileName].Value);
+    return CommandResult.Succeeded(BuildCvMessage());
+}
+
+private string BuildCvMessage() {
+    return Room["TardisConsoleRoom.TalkCvMessage",
+        ChristaProfile.CvPath,
+        ChristaProfile.CvFileName,
+        ChristaProfile.CvFileName].Value;
+}
+
+private string BuildEverythingText() {
+    return string.Join("\n\n", new[] {
+        BuildWorkHistoryText(),
+        BuildSkillsText(),
+        BuildSoftSkillsText(),
+        BuildVolunteeringText(),
+        Room["TardisConsoleRoom.TalkCurrentProject"].Value,
+        BuildCvMessage(),
+    });
 }
 
 protected override string GetLocationSpecificHelp() {
@@ -252,7 +273,7 @@ protected override string GetLocationSpecificHelp() {
 }
 ```
 
-`BuildWorkHistoryText`, `BuildSkillsText`, `BuildSoftSkillsText`, and `BuildVolunteeringText` combine the localized header with `ChristaProfile`'s structured data. The `cv` shortcut reuses `DownloadCvAsync`; `whoami`/`about` reuse the intro string. All user-visible prose remains in resx.
+`BuildWorkHistoryText`, `BuildSkillsText`, `BuildSoftSkillsText`, and `BuildVolunteeringText` combine the localized header with `ChristaProfile`'s structured data. `BuildEverythingText` composes every section (including `BuildCvMessage`) and deliberately does not call `downloadFile`; only `talk cv` and the `cv` shortcut call `DownloadCvAsync`. `whoami`/`about` reuse the intro string. All user-visible prose remains in resx.
 
 ### 6.2 `MyCorner/Content/ChristaProfile.cs`
 New file as in §4.1 (structured data + CV constants only).
@@ -276,7 +297,7 @@ New binary asset (supplied separately).
 
 1. Create `MyCorner/Content/ChristaProfile.cs` with the structured data model and placeholder content (§4.1).
 2. Add the new `TardisConsoleRoom.Talk*` keys, extend `TardisConsoleRoom.Help` with `talk`, `cv`, `whoami`, and `about`, and optionally extend `TardisConsoleRoom.Description` in `MyCorner/Resources/TardisConsoleRoom.resx` (§4.1, §6.3).
-3. Add the `talk`/`ask`/`chat`/`project` commands plus the `cv` and `whoami`/`about` shortcuts to `TARDISConsoleRoom.cs` using `Room[...]` (§6.1).
+3. Add the `talk`/`ask`/`chat`/`project` commands (including the `everything`/`all` topic) plus the `cv` and `whoami`/`about` shortcuts to `TARDISConsoleRoom.cs` using `Room[...]` (§6.1).
 4. Add `window.downloadFile` to `wwwroot/scripts/openInNewTab.js` (§5.2).
 5. Add the CV PDF at `wwwroot/cv/christa-bridges-cv.pdf` (§5.1).
 6. Add the `MyCorner.Tests` NUnit project and the unit tests covering the command/topic matrix (§12.1-§12.2).
@@ -294,7 +315,8 @@ New binary asset (supplied separately).
 - **No argument:** `talk`/`ask`/`chat` print the greeting/menu, not an error; `whoami`/`about` print the same intro.
 - **Unknown topic:** echo is HTML-encoded; response lists valid topics.
 - **Case differences:** normalised via `ToLowerInvariant()`.
-- **Multi-word input:** parser splits on first space only (`Split(' ', 2)`), so `talk work history` yields topic `work` and ignores `history`. This matches existing behaviour (e.g. `view project name` joins args) — if multi-word topics are wanted later, join args with a space before matching. The spec deliberately keeps single-token topics for simplicity; all canonical topics (`history`, `skills`, `softskills`, `volunteering`, `project`, `cv`) are single tokens.
+- **Multi-word input:** parser splits on first space only (`Split(' ', 2)`), so `talk work history` yields topic `work` and ignores `history`. This matches existing behaviour (e.g. `view project name` joins args) — if multi-word topics are wanted later, join args with a space before matching. The spec deliberately keeps single-token topics for simplicity; all canonical topics (`history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, `everything`) are single tokens.
+- **Everything:** `talk everything` composes all sections, including the CV link, but does not auto-download. Use `talk cv` or `cv` to download the PDF.
 - **Programmatic download blocked:** printed anchor remains usable.
 - **Missing CV file:** link returns 404; build still succeeds. Acceptance criteria require the file to be present.
 - **Other locations:** `talk`/`ask`/`chat`, `cv`, `whoami`, and `about` are not registered outside the TARDIS Console Room, so they fall through to the generic unknown-command message. This is intended.
@@ -361,6 +383,8 @@ Cover the full command/topic matrix:
 - `Talk_Project_ReturnsCurrentProject` — `project`/`current`/`working`/`wip`/`now` under each verb print the current-project response.
 - `Talk_Cv_ReturnsCvMessage` — `cv`/`resume`/`download` under each verb print the CV message.
 - `Talk_Cv_TriggersDownload` — each CV alias invokes `downloadFile` with `ChristaProfile.CvPath` and `ChristaProfile.CvFileName`.
+- `Talk_Everything_ReturnsAllSections` — `everything`/`all` under each verb include work history, skills, soft skills, volunteering, current project, and the CV message.
+- `Talk_Everything_DoesNotTriggerDownload` — `talk everything` does not invoke `downloadFile`.
 - `Project_Shortcut_ReturnsCurrentProject` — `project` behaves like `talk project`.
 - `Cv_Shortcut_ReturnsCvMessageAndTriggersDownload` — top-level `cv` behaves like `talk cv`.
 - `WhoAmI_About_ReturnIntroMenu` — `whoami` and `about` behave like `talk`.
@@ -377,7 +401,7 @@ Use parameterized tests (e.g. NUnit `[TestCase]`/`[TestCaseSource]`) for alias/v
 
 Keep the browser layer small; these are the only mandatory new E2E cases:
 
-- `Help_ShowsTalkCvAndAboutCommands` — extend the existing `help` test to assert the output includes `talk [topic]`, the topic list, `cv`, and `whoami`/`about`.
+- `Help_ShowsTalkCvAndAboutCommands` — extend the existing `help` test to assert the output includes `talk [topic]`, every topic (including `everything`), `cv`, and `whoami`/`about`.
 - `TalkSkills_PrintsSkills` — one representative topic renders end to end.
 - `TalkCv_PrintsLinkAndDownloads` — `talk cv` renders the downloadable CV link and calls the stubbed `window.downloadFile` with the expected path/filename.
 
@@ -409,15 +433,16 @@ dotnet publish MyCorner -c Release
 
 - [ ] `MyCorner/Content/ChristaProfile.cs` exists and contains the structured data model, skills/soft-skills lists, and CV metadata constants (`CvPath`, `CvFileName`).
 - [ ] `MyCorner/Resources/TardisConsoleRoom.resx` contains the new `TardisConsoleRoom.Talk*` keys and an extended `TardisConsoleRoom.Help` value.
-- [ ] `TARDISConsoleRoom` registers `talk`/`ask`/`chat` and handles `intro`, `history`, `skills`, `softskills`, `volunteering`, `project`, and `cv` topics using localized strings.
+- [ ] `TARDISConsoleRoom` registers `talk`/`ask`/`chat` and handles `intro`, `history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, and `everything` topics using localized strings.
 - [ ] `TARDISConsoleRoom` registers the top-level `cv` shortcut and the `whoami`/`about` aliases.
 - [ ] The `project` shortcut prints the current-project response; `cv` behaves like `talk cv`; `whoami`/`about` behave like `talk`.
-- [ ] `help` in the TARDIS Console Room lists `talk [topic]` plus all valid topics (`history`, `skills`, `softskills`, `volunteering`, `project`, `cv`), and the `cv` and `whoami`/`about` shortcuts.
+- [ ] `help` in the TARDIS Console Room lists `talk [topic]` plus all valid topics (`history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, `everything`), and the `cv` and `whoami`/`about` shortcuts.
 - [ ] In rooms other than the TARDIS Console Room (e.g. the Project Workshop), `talk`/`ask`/`chat`, `cv`, `whoami`, and `about` are not registered and produce the generic unknown-command message.
 - [ ] Unknown topics produce a helpful, HTML-safe message listing valid topics.
 - [ ] `wwwroot/scripts/openInNewTab.js` exposes `window.downloadFile`.
 - [ ] `wwwroot/cv/christa-bridges-cv.pdf` exists (binary asset supplied).
 - [ ] `talk cv` and the top-level `cv` shortcut print a download link and trigger `downloadFile` with `ChristaProfile.CvPath` and `ChristaProfile.CvFileName`.
+- [ ] `talk everything` prints all sections (including the CV link) in one response and does not trigger the download.
 - [ ] `MyCorner.Tests/MyCorner.Tests.csproj` (NUnit) exists and contains the unit test cases listed in §12.2.
 - [ ] `dotnet test MyCorner.Tests/MyCorner.Tests.csproj` passes.
 - [ ] `tests/e2e` Playwright suite contains the focused E2E cases listed in §12.3.
