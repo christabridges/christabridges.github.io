@@ -1,6 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
@@ -53,10 +112,10 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5a59f11d4f00</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5a59f11d4f00</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Console.HeaderTitle" xml:space="preserve">
     <value>cBridges.github.io, A Personal Website by Christa Bridges</value>
@@ -66,7 +125,7 @@
   </data>
   <data name="Console.Intro" xml:space="preserve">
     <value>You're inside a TARDIS (yes, from Doctor Who) which is bigger on the inside. Or smaller on the outside. Whatever floats your boat. 
-The walls are covered with glowing blue, green, and red hexagons that are all connected like a honeycomb.&lt;br&gt;&lt;br&gt;
+The walls are covered with glowing purple hexagons that are all connected like a honeycomb.&lt;br&gt;&lt;br&gt;
 
 At the centre is a hexagonal console cluttered with buttons, levers, and joysticks. 
 Whether they do anything is... unclear. But there is a CD player that seems to be working because it's playing Westlife.&lt;br&gt;&lt;br&gt;
@@ -74,11 +133,9 @@ Whether they do anything is... unclear. But there is a CD player that seems to b
 A young brown-haired woman wearing a red neckwarmer/snood/thingy, 
 black long-sleeved shirt, and black cargo trousers peeks from behind the console.&lt;br&gt;&lt;br&gt;
 
-"Oh hey! I'm Christa Bridges. I'm a software developer who primarily works in backend with .NET, but I sometimes dabble in other stuff. Like, I've recently dabbled in frontend with AngularJS and React, and Cloud."&lt;br&gt;&lt;br&gt;
+"Oh hey! I'm Christa Bridges. I'm a software engineer who primarily works in backend with .NET, including with Cloud, but I work in frontend too."&lt;br&gt;&lt;br&gt;
 
-She's interuptted by some very noisy drilling and sawing.&lt;br&gt;&lt;br&gt;
-
-"As you might gather, this place is under construction right now. It's being built in public though, so you can follow along on my &lt;a href="https://www.linkedin.com/in/christa-bridges/" target="_blank" rel="noopener noreferrer" data-testid="linkedin-link"&gt;LinkedIn&lt;/a&gt;!"&lt;br&gt;&lt;br&gt;</value>
+"I'm looking for my next role, take a look around to find out more about me! You can follow/connect with me on &lt;a href="https://www.linkedin.com/in/christa-bridges/" target="_blank" rel="noopener noreferrer" data-testid="linkedin-link"&gt;LinkedIn&lt;/a&gt; (I'm a big fan of that site, I should probably get out more)."</value>
   </data>
   <data name="Console.InputTitle" xml:space="preserve">
     <value>Command Input</value>
