@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ChristaProfile.WorkHistory.01.Role" xml:space="preserve">
+    <value>Software Engineer</value>
+  </data>
+  <data name="ChristaProfile.WorkHistory.01.Organisation" xml:space="preserve">
+    <value>PebblePad</value>
+  </data>
+  <data name="ChristaProfile.WorkHistory.01.Period" xml:space="preserve">
+    <value>July 2020-November 2026</value>
+  </data>
+  <data name="ChristaProfile.WorkHistory.01.Summary" xml:space="preserve">
+    <value>I started out as a degree apprentice and stayed on for a couple of years post-graduating!&lt;br&gt;&lt;br&gt; 
+
+I moved around quite a few teams during my time at PebblePad, so I got stuck into all sorts. I mainly worked in backend, so developed skills in C#/.NET (both Framework and Core), ASP.NET, AWS, SQL (Postgres), NoSQL (MongoDB), Rest API design, and NHibernate. This was both in microservice and monolith architectures. I also did some frontend with React/TypeScript and AngularJS, including WCAG accessibility work!&lt;br&gt;&lt;br&gt; 
+
+Some of the things I'm most proud of include expanding out of my core role by supporting manual testing and accessibility fixes as a detail-oriented engineer, building the core logic of a progress tracking microservice in AWS, providing constructive feedback and recognition as one of the organisation's most active reviewers, and delivering a talk with a colleague to 100+ customers about using PebblePad in our apprenticeship. I'm also very proud of finding a TARDIS lift at the event where we did that talk and sumo-wrestling our very tall CEO at a summer BBQ!</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.01.Role" xml:space="preserve">
+    <value>Professional Mentor</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.02.Role" xml:space="preserve">
+    <value>Apprentice Ambassador (April 2021-Present), Apprentice Vice Chair (January 2023-April 2025), Apprentice Champion (April 2025-December 2025)</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.01.Organisation" xml:space="preserve">
+    <value>Aston University</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.02.Organisation" xml:space="preserve">
+    <value>Apprentice Ambassador Network</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.01.Period" xml:space="preserve">
+    <value>October 2025-Present</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.02.Period" xml:space="preserve">
+    <value>April 2021-Present</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.01.Summary" xml:space="preserve">
+    <value>This is where I provide 1-to-1 mentoring support to second year students at Aston University inline with their future aspirations, and providing insight into what it's like working in the industry - both in terms of software engineering specifically, and the working world generally.</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.02.Summary" xml:space="preserve">
+    <value>Connecting and motivating the apprentices of tomorrow via talks and content. In my Vice Chair role, I also got to interview and lead a group of Apprentice Champions (a senior role in the network to support new and current ambassadors). As part of this, I held monthly one-to-ones, gave feedback and planned development around limited volunteer time.</value>
+  </data>
+  <data name="ChristaProfile.Skills.01" xml:space="preserve">
+    <value>C# / .NET</value>
+  </data>
+  <data name="ChristaProfile.Skills.02" xml:space="preserve">
+    <value>Blazor WebAssembly</value>
+  </data>
+  <data name="ChristaProfile.Skills.03" xml:space="preserve">
+    <value>ASP.NET Core</value>
+  </data>
+  <data name="ChristaProfile.Skills.04" xml:space="preserve">
+    <value>ASP.NET Framework</value>
+  </data>
+  <data name="ChristaProfile.Skills.05" xml:space="preserve">
+    <value>SQL (Postgres)</value>
+  </data>
+  <data name="ChristaProfile.Skills.06" xml:space="preserve">
+    <value>NoSQL (MongoDB)</value>
+  </data>
+  <data name="ChristaProfile.Skills.07" xml:space="preserve">
+    <value>AngularJS</value>
+  </data>
+  <data name="ChristaProfile.Skills.08" xml:space="preserve">
+    <value>React</value>
+  </data>
+  <data name="ChristaProfile.Skills.10" xml:space="preserve">
+    <value>Cloud - AWS (SQS, Lambda, CDK, AppConfig)</value>
+  </data>
+  <data name="ChristaProfile.Skills.11" xml:space="preserve">
+    <value>HTML, CSS, JavaScript</value>
+  </data>
+  <data name="ChristaProfile.Skills.12" xml:space="preserve">
+    <value>Git</value>
+  </data>
+  <data name="ChristaProfile.Skills.13" xml:space="preserve">
+    <value>Azure DevOps</value>
+  </data>
+  <data name="ChristaProfile.Skills.09" xml:space="preserve">
+    <value>TypeScript</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.02" xml:space="preserve">
+    <value>Communication</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.03" xml:space="preserve">
+    <value>Teamwork / collaboration</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.04" xml:space="preserve">
+    <value>Problem solving</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.05" xml:space="preserve">
+    <value>Mentoring</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.06" xml:space="preserve">
+    <value>Adaptability</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.07" xml:space="preserve">
+    <value>Time management</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.08" xml:space="preserve">
+    <value>Creative thinking</value>
+  </data>
+  <data name="ChristaProfile.Awards.01.Title" xml:space="preserve">
+    <value>Regional Highly Commended - Skills Champion Award at the National Apprenticeship Awards</value>
+  </data>
+  <data name="ChristaProfile.Awards.02.Title" xml:space="preserve">
+    <value>IT and Digital Apprentice of the Year</value>
+  </data>
+  <data name="ChristaProfile.Awards.03.Title" xml:space="preserve">
+    <value>Apprentice Award</value>
+  </data>
+  <data name="ChristaProfile.Awards.04.Title" xml:space="preserve">
+    <value>Computer Science Award</value>
+  </data>
+  <data name="ChristaProfile.Awards.01.Issuer" xml:space="preserve">
+    <value>Department For Education</value>
+  </data>
+  <data name="ChristaProfile.Awards.02.Issuer" xml:space="preserve">
+    <value>Shropshire, Telford and Wrekin Apprenticeship Awards 2024</value>
+  </data>
+  <data name="ChristaProfile.Awards.03.Issuer" xml:space="preserve">
+    <value>Midlands Women In Tech Awards 2023</value>
+  </data>
+  <data name="ChristaProfile.Awards.04.Issuer" xml:space="preserve">
+    <value>Belvidere School</value>
+  </data>
+  <data name="ChristaProfile.Awards.01.Year" xml:space="preserve">
+    <value>2025</value>
+  </data>
+  <data name="ChristaProfile.Awards.02.Year" xml:space="preserve">
+    <value>2024</value>
+  </data>
+  <data name="ChristaProfile.Awards.03.Year" xml:space="preserve">
+    <value>2023</value>
+  </data>
+  <data name="ChristaProfile.Awards.04.Year" xml:space="preserve">
+    <value>2018</value>
+  </data>
+  <data name="ChristaProfile.Awards.01.Summary" xml:space="preserve">
+    <value>This award is about celebrating individuals who champion apprenticeships and skills programmes with passion and enthusiasm. I was recognised for this award following my leadership as Apprentice Vice Chair in the West Midlands Apprenticeship Ambassador Network, where I led a group of Apprentice Champions who supported with the running of the network and supported their growth. I had also championed apprenticeships via my own LinkedIn, as well as blogs for Placer, Amazing Apprenticeships, PebblePad, and St Martins Group, and done talks for schools/colleges regionally and nationally.</value>
+  </data>
+  <data name="ChristaProfile.Awards.02.Summary" xml:space="preserve">
+    <value>This award is about celebrating apprentices who go above and beyond. I won this following on from leading PebblePad's first cloud native feature, my apprenticeship advocacy work, and adapting to remote learning and online collaboration as a result of starting my apprenticeship in COVID.</value>
+  </data>
+  <data name="ChristaProfile.Awards.03.Summary" xml:space="preserve">
+    <value>This award highlights and recognises great achievements by women in tech. I got this award following on from being highly engaged in my day-to-day software engineering role which involved working on one of PebblePad's high profile projects.</value>
+  </data>
+  <data name="ChristaProfile.Awards.04.Summary" xml:space="preserve">
+    <value>My first tech award! I got this due to working hard and with enthusiasm in the art of Computer Science, and became on of the top performing students in the cohort using my problem-solving and logic skills.</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.01" xml:space="preserve">
+    <value>Public speaking</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Qualification" xml:space="preserve">
+    <value>BSc Digital and Technology Solutions (Software Engineering Specialism), First Class With Honours</value>
+  </data>
+  <data name="ChristaProfile.Education.02.Qualification" xml:space="preserve">
+    <value>Level 3 Extended Diploma, IT Practitioners</value>
+  </data>
+  <data name="ChristaProfile.Education.03.Qualification" xml:space="preserve">
+    <value>GCSEs</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Institution" xml:space="preserve">
+    <value>University of Wolverhampton</value>
+  </data>
+  <data name="ChristaProfile.Education.02.Institution" xml:space="preserve">
+    <value>Shrewsbury College</value>
+  </data>
+  <data name="ChristaProfile.Education.03.Institution" xml:space="preserve">
+    <value>Belvidere School</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Period" xml:space="preserve">
+    <value>2020-2024</value>
+  </data>
+  <data name="ChristaProfile.Education.02.Period" xml:space="preserve">
+    <value>2018-2020</value>
+  </data>
+  <data name="ChristaProfile.Education.03.Period" xml:space="preserve">
+    <value>2013-2018</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Summary" xml:space="preserve">
+    <value>The degree I completed alongside working full-time at PebblePad. Examples of modules include Introductory Programming and Problem Solving, Internet Software Architecture, Cybersecurity Architecture and Operations, Object-Oriented Design and Programming, Distributed and Cloud Systems Programming, and Secure Mobile Application Development.
+
+For my final year project, I explored how companies handle localisation efficiently and proposed a solution for PebblePad.</value>
+  </data>
+  <data name="ChristaProfile.Education.02.Summary" xml:space="preserve">
+    <value>Distinction across all units. Examples of units include Communication and Employability Skills for IT, Organisational Systems Security, Systems Analysis and Design, Event Driven Programming, Procedural Programming, Database Design, Developing Computer Games, and Website Productions.
+
+Outside of the course, I ran a coding club at the college and was a Student Union Representative.</value>
+  </data>
+  <data name="ChristaProfile.Education.03.Summary" xml:space="preserve">
+    <value>All GCSEs between grades 9-4 (A*-C), 8 between 9-7 (A*-A).
+
+I was a School Council Governor, School Council Representative, Prefect, and was in the Geography Club.</value>
+  </data>
+</root>

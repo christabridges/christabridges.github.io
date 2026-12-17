@@ -11,6 +11,7 @@ test.describe('Console', () => {
 
     await page.addInitScript(() => {
       (window as any).__openedUrls = [];
+      (window as any).__downloads = [];
       (window as any).open = (url: any) => {
         (window as any).__openedUrls.push(String(url));
         return null;
@@ -18,6 +19,16 @@ test.describe('Console', () => {
       (window as any).openInNewTab = (url: any) => {
         (window as any).__openedUrls.push(String(url));
       };
+      Object.defineProperty(window, 'downloadFile', {
+        value: (url: any, fileName: any) => {
+          (window as any).__downloads.push({
+            url: String(url),
+            fileName: String(fileName),
+          });
+        },
+        writable: false,
+        configurable: false,
+      });
     });
 
     await page.goto('/');
@@ -36,6 +47,10 @@ test.describe('Console', () => {
 
   function openedUrls(page: any) {
     return page.evaluate(() => (window as any).__openedUrls ?? []);
+  }
+
+  function downloads(page: any) {
+    return page.evaluate(() => (window as any).__downloads ?? []);
   }
 
   function assertNoConsoleErrors(page: any) {
@@ -136,6 +151,42 @@ test.describe('Console', () => {
     await gotoWorkshop(page);
     await submit(page, 'view');
     await expect(output(page)).toContainText('View what?');
+    assertNoConsoleErrors(page);
+  });
+
+  test('Help_ShowsTalkCvAndAboutCommands', async ({ page }) => {
+    await submit(page, 'help');
+    await expect(output(page)).toContainText('talk [topic]');
+    for (const topic of ['education', 'history', 'skills', 'softskills', 'awards', 'volunteering', 'project', 'cv', 'everything']) {
+      await expect(output(page)).toContainText(topic);
+    }
+    await expect(output(page)).toContainText("cv: Download Christa's CV");
+    await expect(output(page)).toContainText('whoami / about');
+    assertNoConsoleErrors(page);
+  });
+
+  test('TalkSkills_PrintsSkills', async ({ page }) => {
+    await submit(page, 'talk skills');
+    await expect(output(page)).toContainText('> talk skills');
+    await expect(output(page)).toContainText('My technical skills include:');
+    await expect(output(page)).toContainText('C# / .NET');
+    assertNoConsoleErrors(page);
+  });
+
+  test('TalkCv_PrintsLinkAndDownloads', async ({ page }) => {
+    await submit(page, 'talk cv');
+    await expect(output(page)).toContainText('> talk cv');
+
+    const link = output(page).locator('a[href="cv/christa-bridges-cv.pdf"]');
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('download', 'Christa-Bridges-CV.pdf');
+    await expect(link).toHaveText('Christa-Bridges-CV.pdf');
+
+    const calls = await downloads(page);
+    expect(calls).toContainEqual({
+      url: 'cv/christa-bridges-cv.pdf',
+      fileName: 'Christa-Bridges-CV.pdf',
+    });
     assertNoConsoleErrors(page);
   });
 });

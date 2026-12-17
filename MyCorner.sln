@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36109.1 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyCorner", "MyCorner\MyCorner.csproj", "{E6B21F5E-C762-4D4D-8217-72C451565E47}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyCorner.Tests", "MyCorner.Tests\MyCorner.Tests.csproj", "{EEC753DF-8A77-414B-9632-6726A1AD7874}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{E6B21F5E-C762-4D4D-8217-72C451565E47}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E6B21F5E-C762-4D4D-8217-72C451565E47}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E6B21F5E-C762-4D4D-8217-72C451565E47}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EEC753DF-8A77-414B-9632-6726A1AD7874}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEC753DF-8A77-414B-9632-6726A1AD7874}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEC753DF-8A77-414B-9632-6726A1AD7874}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEC753DF-8A77-414B-9632-6726A1AD7874}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
