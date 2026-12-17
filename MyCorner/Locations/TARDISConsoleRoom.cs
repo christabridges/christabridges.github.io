@@ -48,6 +48,8 @@ namespace MyCorner.Locations {
                         Task.FromResult(CommandResult.Succeeded(BuildSkillsText())),
                     "softskills" or "soft" or "interpersonal" =>
                         Task.FromResult(CommandResult.Succeeded(BuildSoftSkillsText())),
+                    "awards" or "achievements" or "honours" or "honors" =>
+                        Task.FromResult(CommandResult.Succeeded(BuildAwardsText())),
                     "volunteering" or "volunteer" or "community" =>
                         Task.FromResult(CommandResult.Succeeded(BuildVolunteeringText())),
                     "project" or "current" or "working" or "wip" or "now" =>
@@ -93,6 +95,13 @@ namespace MyCorner.Locations {
                 profile.SoftSkills);
         }
 
+        private string BuildAwardsText() {
+            var entries = profile.Awards.Select(entry =>
+                $"<strong>{entry.Title}</strong>, {entry.Issuer} ({entry.Year})<br>{entry.Summary}");
+            return string.Join("<br><br>", new[] { Room["TardisConsoleRoom.TalkAwardsHeader"].Value }
+                .Concat(entries));
+        }
+
         private string BuildVolunteeringText() {
             var entries = profile.Volunteering.Select(entry =>
                 $"<strong>{entry.Role}</strong>, {entry.Organisation} ({entry.Period})<br>{entry.Summary}");
@@ -109,6 +118,7 @@ namespace MyCorner.Locations {
                 BuildWorkHistoryText(),
                 BuildSkillsText(),
                 BuildSoftSkillsText(),
+                BuildAwardsText(),
                 BuildVolunteeringText(),
                 Room["TardisConsoleRoom.TalkCurrentProject"].Value,
                 BuildCvMessage(),

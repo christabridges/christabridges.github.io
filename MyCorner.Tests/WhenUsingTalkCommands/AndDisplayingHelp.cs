@@ -11,7 +11,7 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
 
             Assert.That(result.Success, Is.True);
             Assert.That(result.Message, Does.Contain("talk [topic]"));
-            foreach (var topic in new[] { "history", "skills", "softskills", "volunteering", "project", "cv", "everything" }) {
+            foreach (var topic in new[] { "history", "skills", "softskills", "awards", "volunteering", "project", "cv", "everything" }) {
                 Assert.That(result.Message, Does.Contain(topic));
             }
             Assert.That(result.Message, Does.Contain("cv:"));

@@ -1,6 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
@@ -53,16 +112,18 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5a59f11d4f00</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5a59f11d4f00</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="TardisConsoleRoom.Name" xml:space="preserve">
     <value>TARDIS Console Room</value>
   </data>
   <data name="TardisConsoleRoom.Description" xml:space="preserve">
-    <value>You are in the TARDIS Console Room. The cluttered console is in front of you, with Christa playing around with a personal development project. Christa peeks from behind the console. Try 'talk' to chat with her.&lt;br&gt;&lt;br&gt;
+    <value>You are in the TARDIS Console Room. The cluttered console is in front of you, with Christa playing around with a personal development project.&lt;br&gt;&lt;br&gt; 
+
+Try 'talk' to chat with Christa.&lt;br&gt;&lt;br&gt;
 
 Available exits:&lt;br&gt;
 - workshop (west): Through a door marked "Projects"</value>
@@ -73,23 +134,26 @@ Available exits:&lt;br&gt;
   <data name="TardisConsoleRoom.Help" xml:space="preserve">
     <value>Location-specific commands:&lt;br&gt;
 - goto workshop: Visit the project workshop&lt;br&gt;
-- talk [topic]: Talk to Christa (topics: history, skills, softskills, volunteering, project, cv, everything)&lt;br&gt;
+- talk [topic]: Talk to Christa (topics: history, skills, softskills, awards, volunteering, project, cv, everything)&lt;br&gt;
 - cv: Download Christa's CV&lt;br&gt;
 - whoami / about: Learn who Christa is&lt;br&gt;</value>
   </data>
   <data name="TardisConsoleRoom.TalkIntro" xml:space="preserve">
-    <value>Hi, I'm Christa! I'm a software developer who mainly works in backend with .NET, though I dabble in frontend and cloud too.&lt;br&gt;&lt;br&gt;
+    <value>I'm Christa! I'm a software engineer who mainly works in backend with .NET, including with Cloud, although I've worked in and enjoyed frontend too.&lt;br&gt;&lt;br&gt;
 Ask me about any of these:&lt;br&gt;
 - history: My work history&lt;br&gt;
 - skills: My technical skills&lt;br&gt;
 - softskills: My soft skills&lt;br&gt;
+- awards: My awards and recognitions&lt;br&gt;
 - volunteering: My volunteering experience&lt;br&gt;
 - project: What I'm working on now&lt;br&gt;
 - cv: Download my CV&lt;br&gt;
-- everything: Everything at once</value>
+- everything: Everything at once
+&lt;br&gt;&lt;br&gt;
+e.g. Enter "talk history"</value>
   </data>
   <data name="TardisConsoleRoom.TalkWorkHistoryHeader" xml:space="preserve">
-    <value>Here's my work history:</value>
+    <value>This is my work history:</value>
   </data>
   <data name="TardisConsoleRoom.TalkSkillsHeader" xml:space="preserve">
     <value>My technical skills include:</value>
@@ -97,17 +161,23 @@ Ask me about any of these:&lt;br&gt;
   <data name="TardisConsoleRoom.TalkSoftSkillsHeader" xml:space="preserve">
     <value>My soft skills include:</value>
   </data>
+  <data name="TardisConsoleRoom.TalkAwardsHeader" xml:space="preserve">
+    <value>Here are some awards and recognitions I've received:</value>
+  </data>
   <data name="TardisConsoleRoom.TalkVolunteeringHeader" xml:space="preserve">
-    <value>Here's my volunteering experience:</value>
+    <value>This is my volunteering experience:</value>
   </data>
   <data name="TardisConsoleRoom.TalkCurrentProject" xml:space="preserve">
-    <value>Right now I'm building this personal website: a text-based game style corner of the internet made with Blazor WebAssembly and .NET, and I'm building it in public.&lt;br&gt;&lt;br&gt;
-You can follow along on my &lt;a href="https://www.linkedin.com/in/christa-bridges/" target="_blank" rel="noopener noreferrer"&gt;LinkedIn&lt;/a&gt;!</value>
+    <value>At the moment, I'm working on my personal website! As you can see, it's in the style of a text-based game and I'm making it with Blazor WebAssembly and .NET. I'm using it as an opportunity to dig into spec-driven development.&lt;br&gt;&lt;br&gt;
+
+I'm also working on a site called "Really Not Instant", a messaging site where messages are delivered in the time it would take for the sender to walk to the recipient instead of instantly. I'm building this manually to support learning new backend and frontend skills.&lt;br&gt;&lt;br&gt;
+
+If you "go west" to the Project Workshop, you can find out more about my projects.</value>
   </data>
   <data name="TardisConsoleRoom.TalkCvMessage" xml:space="preserve">
     <value>Here's my CV: &lt;a href="{0}" download="{1}" target="_blank" rel="noopener noreferrer"&gt;{2}&lt;/a&gt;</value>
   </data>
   <data name="TardisConsoleRoom.TalkUnknownTopic" xml:space="preserve">
-    <value>I'm not sure about "{0}". Try 'talk' to see the topics I can tell you about: history, skills, softskills, volunteering, project, cv, everything.</value>
+    <value>I'm not sure about "{0}". Try 'talk' to see the topics I can tell you about: history, skills, softskills, awards, volunteering, project, cv, everything.</value>
   </data>
 </root>

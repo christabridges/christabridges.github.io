@@ -1,6 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
       <xsd:complexType>
@@ -59,28 +118,44 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="ChristaProfile.WorkHistory.01.Role" xml:space="preserve">
-    <value>Software Developer</value>
+    <value>Software Engineer</value>
   </data>
   <data name="ChristaProfile.WorkHistory.01.Organisation" xml:space="preserve">
-    <value>TODO: Organisation</value>
+    <value>PebblePad</value>
   </data>
   <data name="ChristaProfile.WorkHistory.01.Period" xml:space="preserve">
-    <value>TODO: Period</value>
+    <value>July 2020-November 2026</value>
   </data>
   <data name="ChristaProfile.WorkHistory.01.Summary" xml:space="preserve">
-    <value>TODO: Short summary of responsibilities and impact.</value>
+    <value>I started out as a degree apprentice and stayed on for a couple of years post-graduating!&lt;br&gt;&lt;br&gt; 
+
+I moved around quite a few teams during my time at PebblePad, so I got stuck into all sorts. I mainly worked in backend, so developed skills in C#/.NET (both Framework and Core), ASP.NET, AWS, SQL (Postgres), NoSQL (MongoDB), Rest API design, and NHibernate. This was both in microservice and monolith architectures. I also did some frontend with React/TypeScript and AngularJS, including WCAG accessibility work!&lt;br&gt;&lt;br&gt; 
+
+Some of the things I'm most proud of include expanding out of my core role by supporting manual testing and accessibility fixes as a detail-oriented engineer, building the core logic of a progress tracking microservice in AWS, providing constructive feedback and recognition as one of the organisation's most active reviewers, and delivering a talk with a colleague to 100+ customers about using PebblePad in our apprenticeship. I'm also very proud of finding a TARDIS lift at the event where we did that talk and sumo-wrestling our very tall CEO at a summer BBQ!</value>
   </data>
   <data name="ChristaProfile.Volunteering.01.Role" xml:space="preserve">
-    <value>Volunteer</value>
+    <value>Professional Mentor</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.02.Role" xml:space="preserve">
+    <value>Apprentice Ambassador (April 2021-Present), Apprentice Vice Chair (January 2023-April 2025), Apprentice Champion (April 2025-December 2025)</value>
   </data>
   <data name="ChristaProfile.Volunteering.01.Organisation" xml:space="preserve">
-    <value>TODO: Organisation</value>
+    <value>Aston University</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.02.Organisation" xml:space="preserve">
+    <value>Apprentice Ambassador Network</value>
   </data>
   <data name="ChristaProfile.Volunteering.01.Period" xml:space="preserve">
-    <value>TODO: Period</value>
+    <value>October 2025-Present</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.02.Period" xml:space="preserve">
+    <value>April 2021-Present</value>
   </data>
   <data name="ChristaProfile.Volunteering.01.Summary" xml:space="preserve">
-    <value>TODO: Short summary of the role and impact.</value>
+    <value>This is where I provide 1-to-1 mentoring support to second year students at Aston University inline with their future aspirations, and providing insight into what it's like working in the industry - both in terms of software engineering specifically, and the working world generally.</value>
+  </data>
+  <data name="ChristaProfile.Volunteering.02.Summary" xml:space="preserve">
+    <value>Connecting and motivating the apprentices of tomorrow via talks and content. In my Vice Chair role, I also got to interview and lead a group of Apprentice Champions (a senior role in the network to support new and current ambassadors). As part of this, I held monthly one-to-ones, gave feedback and planned development around limited volunteer time.</value>
   </data>
   <data name="ChristaProfile.Skills.01" xml:space="preserve">
     <value>C# / .NET</value>
@@ -92,36 +167,69 @@
     <value>ASP.NET Core</value>
   </data>
   <data name="ChristaProfile.Skills.04" xml:space="preserve">
-    <value>SQL / data access</value>
+    <value>ASP.NET Framework</value>
   </data>
   <data name="ChristaProfile.Skills.05" xml:space="preserve">
-    <value>AngularJS</value>
+    <value>SQL (Postgres)</value>
   </data>
   <data name="ChristaProfile.Skills.06" xml:space="preserve">
-    <value>React</value>
+    <value>NoSQL (MongoDB)</value>
   </data>
   <data name="ChristaProfile.Skills.07" xml:space="preserve">
-    <value>Cloud (Azure/AWS)</value>
+    <value>AngularJS</value>
   </data>
   <data name="ChristaProfile.Skills.08" xml:space="preserve">
+    <value>React</value>
+  </data>
+  <data name="ChristaProfile.Skills.10" xml:space="preserve">
+    <value>Cloud - AWS (SQS, Lambda, CDK, AppConfig)</value>
+  </data>
+  <data name="ChristaProfile.Skills.11" xml:space="preserve">
     <value>HTML, CSS, JavaScript</value>
   </data>
-  <data name="ChristaProfile.SoftSkills.01" xml:space="preserve">
-    <value>Communication</value>
+  <data name="ChristaProfile.Skills.12" xml:space="preserve">
+    <value>Git</value>
+  </data>
+  <data name="ChristaProfile.Skills.13" xml:space="preserve">
+    <value>Azure DevOps</value>
+  </data>
+  <data name="ChristaProfile.Skills.09" xml:space="preserve">
+    <value>TypeScript</value>
   </data>
   <data name="ChristaProfile.SoftSkills.02" xml:space="preserve">
-    <value>Teamwork / collaboration</value>
+    <value>Communication</value>
   </data>
   <data name="ChristaProfile.SoftSkills.03" xml:space="preserve">
-    <value>Problem solving</value>
+    <value>Teamwork / collaboration</value>
   </data>
   <data name="ChristaProfile.SoftSkills.04" xml:space="preserve">
-    <value>Mentoring</value>
+    <value>Problem solving</value>
   </data>
   <data name="ChristaProfile.SoftSkills.05" xml:space="preserve">
-    <value>Adaptability</value>
+    <value>Mentoring</value>
   </data>
   <data name="ChristaProfile.SoftSkills.06" xml:space="preserve">
+    <value>Adaptability</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.07" xml:space="preserve">
     <value>Time management</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.08" xml:space="preserve">
+    <value>Creative thinking</value>
+  </data>
+  <data name="ChristaProfile.Awards.01.Title" xml:space="preserve">
+    <value>TODO: Award name</value>
+  </data>
+  <data name="ChristaProfile.Awards.01.Issuer" xml:space="preserve">
+    <value>TODO: Awarding organisation</value>
+  </data>
+  <data name="ChristaProfile.Awards.01.Year" xml:space="preserve">
+    <value>TODO: Year</value>
+  </data>
+  <data name="ChristaProfile.Awards.01.Summary" xml:space="preserve">
+    <value>TODO: Short summary of what the award recognises.</value>
+  </data>
+  <data name="ChristaProfile.SoftSkills.01" xml:space="preserve">
+    <value>Public speaking</value>
   </data>
 </root>

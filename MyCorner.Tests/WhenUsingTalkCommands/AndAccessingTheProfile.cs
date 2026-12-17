@@ -24,6 +24,13 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
         }
 
         [Test]
+        public void ThenTheProfileHasAwards() {
+            var profile = CreateProfile();
+
+            Assert.That(profile.Awards, Is.Not.Empty);
+        }
+
+        [Test]
         public void ThenTheProfileMatchesTheResx() {
             var profile = CreateProfile();
             var resx = TalkCommandTestContext.ProfileLocalizer();
@@ -44,6 +51,15 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
                 Assert.That(entry.Organisation, Is.EqualTo(resx[$"ChristaProfile.Volunteering.{number}.Organisation"].Value));
                 Assert.That(entry.Period, Is.EqualTo(resx[$"ChristaProfile.Volunteering.{number}.Period"].Value));
                 Assert.That(entry.Summary, Is.EqualTo(resx[$"ChristaProfile.Volunteering.{number}.Summary"].Value));
+            }
+
+            for (var i = 0; i < profile.Awards.Count; i++) {
+                var number = (i + 1).ToString("D2");
+                var entry = profile.Awards[i];
+                Assert.That(entry.Title, Is.EqualTo(resx[$"ChristaProfile.Awards.{number}.Title"].Value));
+                Assert.That(entry.Issuer, Is.EqualTo(resx[$"ChristaProfile.Awards.{number}.Issuer"].Value));
+                Assert.That(entry.Year, Is.EqualTo(resx[$"ChristaProfile.Awards.{number}.Year"].Value));
+                Assert.That(entry.Summary, Is.EqualTo(resx[$"ChristaProfile.Awards.{number}.Summary"].Value));
             }
 
             for (var i = 0; i < profile.Skills.Count; i++) {
@@ -68,6 +84,8 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
                 Is.EqualTo(profile.WorkHistory.Count * 4));
             Assert.That(keys.Count(k => k.StartsWith("ChristaProfile.Volunteering.")),
                 Is.EqualTo(profile.Volunteering.Count * 4));
+            Assert.That(keys.Count(k => k.StartsWith("ChristaProfile.Awards.")),
+                Is.EqualTo(profile.Awards.Count * 4));
             Assert.That(keys.Count(k => k.StartsWith("ChristaProfile.Skills.")),
                 Is.EqualTo(profile.Skills.Count));
             Assert.That(keys.Count(k => k.StartsWith("ChristaProfile.SoftSkills.")),

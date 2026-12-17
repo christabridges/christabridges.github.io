@@ -16,6 +16,9 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
         private static IEnumerable<TestCaseData> SoftSkillsCases() =>
             TalkCommandTestContext.VerbTopicCases("softskills", "soft", "interpersonal");
 
+        private static IEnumerable<TestCaseData> AwardsCases() =>
+            TalkCommandTestContext.VerbTopicCases("awards", "achievements", "honours", "honors");
+
         private static IEnumerable<TestCaseData> VolunteeringCases() =>
             TalkCommandTestContext.VerbTopicCases("volunteering", "volunteer", "community");
 
@@ -85,6 +88,22 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
                 TalkCommandTestContext.RoomText("TardisConsoleRoom.TalkSoftSkillsHeader")));
             foreach (var skill in profile.SoftSkills) {
                 Assert.That(result.Message, Does.Contain(skill));
+            }
+        }
+
+        [TestCaseSource(nameof(AwardsCases))]
+        public async Task ThenItPrintsTheAwards(string verb, string topic) {
+            var room = TalkCommandTestContext.CreateRoom(out _);
+            var profile = new ChristaProfile(TalkCommandTestContext.CreateLocalizerFactory());
+
+            var result = await room.ExecuteAction(verb, [topic]);
+
+            Assert.That(result.Success, Is.True);
+            Assert.That(result.Message, Does.Contain(
+                TalkCommandTestContext.RoomText("TardisConsoleRoom.TalkAwardsHeader")));
+            foreach (var entry in profile.Awards) {
+                Assert.That(result.Message, Does.Contain(entry.Title));
+                Assert.That(result.Message, Does.Contain(entry.Issuer));
             }
         }
 

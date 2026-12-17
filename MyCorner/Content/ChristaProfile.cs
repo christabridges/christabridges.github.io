@@ -4,6 +4,7 @@ using MyCorner.Resources;
 namespace MyCorner.Content {
     public record WorkHistoryEntry(string Role, string Organisation, string Period, string Summary);
     public record VolunteeringEntry(string Role, string Organisation, string Period, string Summary);
+    public record AwardEntry(string Title, string Issuer, string Year, string Summary);
 
     public class ChristaProfile {
         public const string CvPath = "cv/christa-bridges-cv.pdf";
@@ -20,12 +21,18 @@ namespace MyCorner.Content {
                 (role, organisation, period, summary) =>
                     new VolunteeringEntry(role, organisation, period, summary));
 
+            Awards = ReadEntries(profile, "ChristaProfile.Awards.",
+                (title, issuer, year, summary) =>
+                    new AwardEntry(title, issuer, year, summary),
+                "Title", "Issuer", "Year", "Summary");
+
             Skills = ReadList(profile, "ChristaProfile.Skills.");
             SoftSkills = ReadList(profile, "ChristaProfile.SoftSkills.");
         }
 
         public IReadOnlyList<WorkHistoryEntry> WorkHistory { get; }
         public IReadOnlyList<VolunteeringEntry> Volunteering { get; }
+        public IReadOnlyList<AwardEntry> Awards { get; }
         public IReadOnlyList<string> Skills { get; }
         public IReadOnlyList<string> SoftSkills { get; }
 
@@ -42,7 +49,11 @@ namespace MyCorner.Content {
         private static IReadOnlyList<T> ReadEntries<T>(
             IStringLocalizer localizer,
             string prefix,
-            Func<string, string, string, string, T> createEntry) {
+            Func<string, string, string, string, T> createEntry,
+            string field1 = "Role",
+            string field2 = "Organisation",
+            string field3 = "Period",
+            string field4 = "Summary") {
             return localizer.GetAllStrings(includeParentCultures: true)
                 .Where(s => s.Name.StartsWith(prefix, StringComparison.Ordinal))
                 .Select(s => s.Name[prefix.Length..].Split('.'))
@@ -51,10 +62,10 @@ namespace MyCorner.Content {
                 .Distinct(StringComparer.Ordinal)
                 .OrderBy(n => n, StringComparer.Ordinal)
                 .Select(n => createEntry(
-                    localizer[$"{prefix}{n}.Role"].Value,
-                    localizer[$"{prefix}{n}.Organisation"].Value,
-                    localizer[$"{prefix}{n}.Period"].Value,
-                    localizer[$"{prefix}{n}.Summary"].Value))
+                    localizer[$"{prefix}{n}.{field1}"].Value,
+                    localizer[$"{prefix}{n}.{field2}"].Value,
+                    localizer[$"{prefix}{n}.{field3}"].Value,
+                    localizer[$"{prefix}{n}.{field4}"].Value))
                 .ToList();
         }
     }
