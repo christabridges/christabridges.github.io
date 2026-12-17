@@ -15,6 +15,8 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
 
             Assert.That(result.Success, Is.True);
             Assert.That(result.Message, Does.Contain(
+                TalkCommandTestContext.RoomText("TardisConsoleRoom.TalkEducationHeader")));
+            Assert.That(result.Message, Does.Contain(
                 TalkCommandTestContext.RoomText("TardisConsoleRoom.TalkWorkHistoryHeader")));
             Assert.That(result.Message, Does.Contain(
                 TalkCommandTestContext.RoomText("TardisConsoleRoom.TalkSkillsHeader")));

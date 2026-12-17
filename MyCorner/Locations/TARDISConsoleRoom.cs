@@ -42,6 +42,8 @@ namespace MyCorner.Locations {
                 return topic switch {
                     "intro" or "christa" =>
                         Task.FromResult(CommandResult.Succeeded(Room["TardisConsoleRoom.TalkIntro"].Value)),
+                    "education" or "edu" or "school" or "university" or "college" or "qualifications" =>
+                        Task.FromResult(CommandResult.Succeeded(BuildEducationText())),
                     "history" or "work" or "experience" or "jobs" or "career" =>
                         Task.FromResult(CommandResult.Succeeded(BuildWorkHistoryText())),
                     "skills" or "tech" or "stack" or "technologies" =>
@@ -74,6 +76,13 @@ namespace MyCorner.Locations {
         private async Task<CommandResult> DownloadCvAsync() {
             await js.InvokeVoidAsync("downloadFile", ChristaProfile.CvPath, ChristaProfile.CvFileName);
             return CommandResult.Succeeded(BuildCvMessage());
+        }
+
+        private string BuildEducationText() {
+            var entries = profile.Education.Select(entry =>
+                $"<strong>{entry.Qualification}</strong>, {entry.Institution} ({entry.Period})<br>{entry.Summary}");
+            return string.Join("<br><br>", new[] { Room["TardisConsoleRoom.TalkEducationHeader"].Value }
+                .Concat(entries));
         }
 
         private string BuildWorkHistoryText() {
@@ -115,6 +124,7 @@ namespace MyCorner.Locations {
 
         private string BuildEverythingText() {
             return string.Join("<br><br>", new[] {
+                BuildEducationText(),
                 BuildWorkHistoryText(),
                 BuildSkillsText(),
                 BuildSoftSkillsText(),

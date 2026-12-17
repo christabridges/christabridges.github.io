@@ -117,6 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ChristaProfile.Education.01.Qualification" xml:space="preserve">
+    <value>TODO: Qualification or course</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Institution" xml:space="preserve">
+    <value>TODO: Institution</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Period" xml:space="preserve">
+    <value>TODO: Period</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Summary" xml:space="preserve">
+    <value>TODO: Short summary of the education entry.</value>
+  </data>
   <data name="ChristaProfile.WorkHistory.01.Role" xml:space="preserve">
     <value>Software Engineer</value>
   </data>
@@ -218,16 +230,52 @@ Some of the things I'm most proud of include expanding out of my core role by su
     <value>Creative thinking</value>
   </data>
   <data name="ChristaProfile.Awards.01.Title" xml:space="preserve">
-    <value>TODO: Award name</value>
+    <value>Regional Highly Commended - Skills Champion Award at the National Apprenticeship Awards</value>
+  </data>
+  <data name="ChristaProfile.Awards.02.Title" xml:space="preserve">
+    <value>IT and Digital Apprentice of the Year</value>
+  </data>
+  <data name="ChristaProfile.Awards.03.Title" xml:space="preserve">
+    <value>Apprentice Award</value>
+  </data>
+  <data name="ChristaProfile.Awards.04.Title" xml:space="preserve">
+    <value>Computer Science Award</value>
   </data>
   <data name="ChristaProfile.Awards.01.Issuer" xml:space="preserve">
-    <value>TODO: Awarding organisation</value>
+    <value>Department For Education</value>
+  </data>
+  <data name="ChristaProfile.Awards.02.Issuer" xml:space="preserve">
+    <value>Shropshire, Telford and Wrekin Apprenticeship Awards 2024</value>
+  </data>
+  <data name="ChristaProfile.Awards.03.Issuer" xml:space="preserve">
+    <value>Midlands Women In Tech Awards 2023</value>
+  </data>
+  <data name="ChristaProfile.Awards.04.Issuer" xml:space="preserve">
+    <value>Belvidere School</value>
   </data>
   <data name="ChristaProfile.Awards.01.Year" xml:space="preserve">
-    <value>TODO: Year</value>
+    <value>2025</value>
+  </data>
+  <data name="ChristaProfile.Awards.02.Year" xml:space="preserve">
+    <value>2024</value>
+  </data>
+  <data name="ChristaProfile.Awards.03.Year" xml:space="preserve">
+    <value>2023</value>
+  </data>
+  <data name="ChristaProfile.Awards.04.Year" xml:space="preserve">
+    <value>2018</value>
   </data>
   <data name="ChristaProfile.Awards.01.Summary" xml:space="preserve">
-    <value>TODO: Short summary of what the award recognises.</value>
+    <value>This award is about celebrating individuals who champion apprenticeships and skills programmes with passion and enthusiasm. I was recognised for this award following my leadership as Apprentice Vice Chair in the West Midlands Apprenticeship Ambassador Network, where I led a group of Apprentice Champions who supported with the running of the network and supported their growth. I had also championed apprenticeships via my own LinkedIn, as well as blogs for Placer, Amazing Apprenticeships, PebblePad, and St Martins Group, and done talks for schools/colleges regionally and nationally.</value>
+  </data>
+  <data name="ChristaProfile.Awards.02.Summary" xml:space="preserve">
+    <value>This award is about celebrating apprentices who go above and beyond. I won this following on from leading PebblePad's first cloud native feature, my apprenticeship advocacy work, and adapting to remote learning and online collaboration as a result of starting my apprenticeship in COVID.</value>
+  </data>
+  <data name="ChristaProfile.Awards.03.Summary" xml:space="preserve">
+    <value>This award highlights and recognises great achievements by women in tech. I got this award following on from being highly engaged in my day-to-day software engineering role which involved working on one of PebblePad's high profile projects.</value>
+  </data>
+  <data name="ChristaProfile.Awards.04.Summary" xml:space="preserve">
+    <value>My first tech award! I got this due to working hard and with enthusiasm in the art of Computer Science, and became on of the top performing students in the cohort using my problem-solving and logic skills.</value>
   </data>
   <data name="ChristaProfile.SoftSkills.01" xml:space="preserve">
     <value>Public speaking</value>

@@ -134,13 +134,14 @@ Available exits:&lt;br&gt;
   <data name="TardisConsoleRoom.Help" xml:space="preserve">
     <value>Location-specific commands:&lt;br&gt;
 - goto workshop: Visit the project workshop&lt;br&gt;
-- talk [topic]: Talk to Christa (topics: history, skills, softskills, awards, volunteering, project, cv, everything)&lt;br&gt;
+- talk [topic]: Talk to Christa (topics: education, history, skills, softskills, awards, volunteering, project, cv, everything)&lt;br&gt;
 - cv: Download Christa's CV&lt;br&gt;
 - whoami / about: Learn who Christa is&lt;br&gt;</value>
   </data>
   <data name="TardisConsoleRoom.TalkIntro" xml:space="preserve">
     <value>I'm Christa! I'm a software engineer who mainly works in backend with .NET, including with Cloud, although I've worked in and enjoyed frontend too.&lt;br&gt;&lt;br&gt;
 Ask me about any of these:&lt;br&gt;
+- education: My education history&lt;br&gt;
 - history: My work history&lt;br&gt;
 - skills: My technical skills&lt;br&gt;
 - softskills: My soft skills&lt;br&gt;
@@ -151,6 +152,9 @@ Ask me about any of these:&lt;br&gt;
 - everything: Everything at once
 &lt;br&gt;&lt;br&gt;
 e.g. Enter "talk history"</value>
+  </data>
+  <data name="TardisConsoleRoom.TalkEducationHeader" xml:space="preserve">
+    <value>This is my education history:</value>
   </data>
   <data name="TardisConsoleRoom.TalkWorkHistoryHeader" xml:space="preserve">
     <value>This is my work history:</value>
@@ -178,6 +182,6 @@ If you "go west" to the Project Workshop, you can find out more about my project
     <value>Here's my CV: &lt;a href="{0}" download="{1}" target="_blank" rel="noopener noreferrer"&gt;{2}&lt;/a&gt;</value>
   </data>
   <data name="TardisConsoleRoom.TalkUnknownTopic" xml:space="preserve">
-    <value>I'm not sure about "{0}". Try 'talk' to see the topics I can tell you about: history, skills, softskills, awards, volunteering, project, cv, everything.</value>
+    <value>I'm not sure about "{0}". Try 'talk' to see the topics I can tell you about: education, history, skills, softskills, awards, volunteering, project, cv, everything.</value>
   </data>
 </root>

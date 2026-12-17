@@ -7,6 +7,9 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
         private static IEnumerable<TestCaseData> VerbOnlyCases() =>
             TalkCommandTestContext.VerbTopicCases("intro");
 
+        private static IEnumerable<TestCaseData> EducationCases() =>
+            TalkCommandTestContext.VerbTopicCases("education", "edu", "school", "university", "college", "qualifications");
+
         private static IEnumerable<TestCaseData> WorkHistoryCases() =>
             TalkCommandTestContext.VerbTopicCases("history", "work", "experience", "jobs", "career");
 
@@ -43,6 +46,22 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
 
             Assert.That(result.Success, Is.True);
             Assert.That(result.Message, Is.EqualTo(TalkCommandTestContext.RoomText("TardisConsoleRoom.TalkIntro")));
+        }
+
+        [TestCaseSource(nameof(EducationCases))]
+        public async Task ThenItPrintsTheEducation(string verb, string topic) {
+            var room = TalkCommandTestContext.CreateRoom(out _);
+            var profile = new ChristaProfile(TalkCommandTestContext.CreateLocalizerFactory());
+
+            var result = await room.ExecuteAction(verb, [topic]);
+
+            Assert.That(result.Success, Is.True);
+            Assert.That(result.Message, Does.Contain(
+                TalkCommandTestContext.RoomText("TardisConsoleRoom.TalkEducationHeader")));
+            foreach (var entry in profile.Education) {
+                Assert.That(result.Message, Does.Contain(entry.Qualification));
+                Assert.That(result.Message, Does.Contain(entry.Institution));
+            }
         }
 
         [TestCaseSource(nameof(WorkHistoryCases))]

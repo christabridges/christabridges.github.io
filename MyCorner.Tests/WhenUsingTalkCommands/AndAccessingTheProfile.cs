@@ -8,6 +8,13 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
             new(TalkCommandTestContext.CreateLocalizerFactory());
 
         [Test]
+        public void ThenTheProfileHasEducation() {
+            var profile = CreateProfile();
+
+            Assert.That(profile.Education, Is.Not.Empty);
+        }
+
+        [Test]
         public void ThenTheProfileHasWorkHistory() {
             var profile = CreateProfile();
 
@@ -34,6 +41,15 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
         public void ThenTheProfileMatchesTheResx() {
             var profile = CreateProfile();
             var resx = TalkCommandTestContext.ProfileLocalizer();
+
+            for (var i = 0; i < profile.Education.Count; i++) {
+                var number = (i + 1).ToString("D2");
+                var entry = profile.Education[i];
+                Assert.That(entry.Qualification, Is.EqualTo(resx[$"ChristaProfile.Education.{number}.Qualification"].Value));
+                Assert.That(entry.Institution, Is.EqualTo(resx[$"ChristaProfile.Education.{number}.Institution"].Value));
+                Assert.That(entry.Period, Is.EqualTo(resx[$"ChristaProfile.Education.{number}.Period"].Value));
+                Assert.That(entry.Summary, Is.EqualTo(resx[$"ChristaProfile.Education.{number}.Summary"].Value));
+            }
 
             for (var i = 0; i < profile.WorkHistory.Count; i++) {
                 var number = (i + 1).ToString("D2");
@@ -80,6 +96,8 @@ namespace MyCorner.Tests.WhenUsingTalkCommands {
                 .Distinct()
                 .ToList();
 
+            Assert.That(keys.Count(k => k.StartsWith("ChristaProfile.Education.")),
+                Is.EqualTo(profile.Education.Count * 4));
             Assert.That(keys.Count(k => k.StartsWith("ChristaProfile.WorkHistory.")),
                 Is.EqualTo(profile.WorkHistory.Count * 4));
             Assert.That(keys.Count(k => k.StartsWith("ChristaProfile.Volunteering.")),

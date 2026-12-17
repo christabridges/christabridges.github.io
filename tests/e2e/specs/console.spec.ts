@@ -157,7 +157,7 @@ test.describe('Console', () => {
   test('Help_ShowsTalkCvAndAboutCommands', async ({ page }) => {
     await submit(page, 'help');
     await expect(output(page)).toContainText('talk [topic]');
-    for (const topic of ['history', 'skills', 'softskills', 'awards', 'volunteering', 'project', 'cv', 'everything']) {
+    for (const topic of ['education', 'history', 'skills', 'softskills', 'awards', 'volunteering', 'project', 'cv', 'everything']) {
       await expect(output(page)).toContainText(topic);
     }
     await expect(output(page)).toContainText("cv: Download Christa's CV");

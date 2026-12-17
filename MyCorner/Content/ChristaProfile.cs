@@ -2,6 +2,7 @@ using Microsoft.Extensions.Localization;
 using MyCorner.Resources;
 
 namespace MyCorner.Content {
+    public record EducationEntry(string Qualification, string Institution, string Period, string Summary);
     public record WorkHistoryEntry(string Role, string Organisation, string Period, string Summary);
     public record VolunteeringEntry(string Role, string Organisation, string Period, string Summary);
     public record AwardEntry(string Title, string Issuer, string Year, string Summary);
@@ -12,6 +13,11 @@ namespace MyCorner.Content {
 
         public ChristaProfile(IStringLocalizerFactory stringLocalizerFactory) {
             var profile = stringLocalizerFactory.Create(typeof(ChristaProfileResources));
+
+            Education = ReadEntries(profile, "ChristaProfile.Education.",
+                (qualification, institution, period, summary) =>
+                    new EducationEntry(qualification, institution, period, summary),
+                "Qualification", "Institution", "Period", "Summary");
 
             WorkHistory = ReadEntries(profile, "ChristaProfile.WorkHistory.",
                 (role, organisation, period, summary) =>
@@ -30,6 +36,7 @@ namespace MyCorner.Content {
             SoftSkills = ReadList(profile, "ChristaProfile.SoftSkills.");
         }
 
+        public IReadOnlyList<EducationEntry> Education { get; }
         public IReadOnlyList<WorkHistoryEntry> WorkHistory { get; }
         public IReadOnlyList<VolunteeringEntry> Volunteering { get; }
         public IReadOnlyList<AwardEntry> Awards { get; }
