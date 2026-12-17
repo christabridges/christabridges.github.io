@@ -2,11 +2,11 @@
 
 ## 1. Overview
 
-When the visitor is in the TARDIS Console Room, they should be able to talk to Christa (the character already present in the room description) to learn more about her work history and skills, to ask what personal development project she is currently working on, and to download her CV.
+When the visitor is in the TARDIS Console Room, they should be able to talk to Christa (the character already present in the room description) to learn more about her work history, technical and soft skills, and awards she has received, to ask what personal development project she is currently working on, and to download her CV.
 
 This spec adds a small, stateless conversation feature to the existing command-driven game: a `talk` command (with a few natural aliases and topic arguments) that prints Christa's responses into the console output, plus a CV download triggered from the browser.
 
-- **Primary goal:** let visitors learn about Christa's professional background and skills without leaving the TARDIS Console Room.
+- **Primary goal:** let visitors learn about Christa's professional background, skills, and awards without leaving the TARDIS Console Room.
 - **Secondary goal:** provide a one-command path to downloading Christa's CV (PDF).
 - **Non-goal:** a full branching dialogue/NPC system or conversation state. Commands remain stateless and self-contained, consistent with the existing `goto`/`view` commands.
 
@@ -16,9 +16,9 @@ This spec adds a small, stateless conversation feature to the existing command-d
 
 ### In scope
 - New `talk`/`ask`/`chat` commands available only in `TARDISConsoleRoom`.
-- Topic arguments: work history, skills, soft skills, volunteering, current project, CV download, and an `everything`/`all` overview that prints every topic in one response.
+- Topic arguments: work history, technical skills, soft skills, awards, volunteering, current project, CV download, and an `everything`/`all` overview that prints every topic in one response.
 - Top-level `cv` shortcut and `whoami`/`about` aliases in `TARDISConsoleRoom`.
-- A `ChristaProfile` accessor that reads structured profile content (work history, volunteering, skills, soft skills) from resx, plus CV metadata.
+- A `ChristaProfile` accessor that reads structured profile content (work history, technical skills, soft skills, awards, volunteering) from resx, plus CV metadata.
 - Localized response prose/help text added to `MyCorner/Resources/TardisConsoleRoom.resx` (new feature-specific keys).
 - CV asset under `wwwroot/cv/` and a browser download helper.
 - Help text updates for the TARDIS Console Room.
@@ -43,6 +43,7 @@ All interaction happens through the existing console input. Examples:
 > talk
 > talk history
 > talk skills
+> talk awards
 > talk everything
 > talk cv
 > cv
@@ -61,16 +62,17 @@ Christa's responses are printed as console output items (HTML allowed, rendered 
 | `talk` / `ask` / `chat` | `history`, `work`, `experience`, `jobs`, `career` | Prints Christa's work history. |
 | `talk` / `ask` / `chat` | `skills`, `tech`, `stack`, `technologies` | Prints Christa's technical skills. |
 | `talk` / `ask` / `chat` | `softskills`, `soft`, `interpersonal` | Prints Christa's soft skills. |
+| `talk` / `ask` / `chat` | `awards`, `achievements`, `honours`, `honors` | Prints awards and recognitions Christa has received. |
 | `talk` / `ask` / `chat` | `volunteering`, `volunteer`, `community` | Prints Christa's volunteering experience. |
 | `talk` / `ask` / `chat` | `project`, `current`, `working`, `wip`, `now` | Prints the project Christa is currently working on. |
 | `talk` / `ask` / `chat` | `cv`, `resume`, `download` | Prints a CV message with a download link and triggers a browser download of the PDF. |
-| `talk` / `ask` / `chat` | `everything`, `all` | Prints every topic (work history, skills, soft skills, volunteering, current project, and the CV link) in one response. |
+| `talk` / `ask` / `chat` | `everything`, `all` | Prints every topic (work history, technical skills, soft skills, awards, volunteering, current project, and the CV link) in one response. |
 | `project` | (none) | Shortcut for `talk project`. |
 | `cv` | (none) | Shortcut for `talk cv`; prints the CV message and triggers the download. |
 | `whoami` / `about` | (none) | Alias for `talk`; prints Christa's intro/about menu. |
 | (any of the above) | anything else | Prints a friendly "I'm not sure about that" message listing the valid topics. |
 
-Topic matching is case-insensitive. Unknown topics are HTML-encoded before being echoed (see §9). All listed topics (`history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, `everything`) must be supported and listed consistently in `help`, the intro/menu, and acceptance criteria. The `cv`, `whoami`, and `about` shortcuts are registered in `TARDISConsoleRoom` and are not available in other locations.
+Topic matching is case-insensitive. Unknown topics are HTML-encoded before being echoed (see §9). All listed topics (`history`, `skills`, `softskills`, `awards`, `volunteering`, `project`, `cv`, `everything`) must be supported and listed consistently in `help`, the intro/menu, and acceptance criteria. The `cv`, `whoami`, and `about` shortcuts are registered in `TARDISConsoleRoom` and are not available in other locations.
 
 `everything`/`all` composes the same sections as the individual topics. It prints the CV link but does **not** trigger the browser download; only `talk cv` and the top-level `cv` shortcut download the PDF. This keeps the overview side-effect-free for visitors who just want to read.
 
@@ -79,7 +81,7 @@ Topic matching is case-insensitive. Unknown topics are HTML-encoded before being
 The TARDIS Console Room `help` output gains new lines (stored in `TardisConsoleRoom.resx` under `TardisConsoleRoom.Help`):
 
 ```
-- talk [topic]: Talk to Christa (topics: history, skills, softskills, volunteering, project, cv, everything)
+- talk [topic]: Talk to Christa (topics: history, skills, softskills, awards, volunteering, project, cv, everything)
 - cv: Download Christa's CV
 - whoami / about: Learn who Christa is
 ```
@@ -88,7 +90,7 @@ The room description may also gain a hint (also in `TardisConsoleRoom.resx`), e.
 
 ## 4. Content model
 
-All profile content — work history, volunteering, skills, and soft skills — lives in `MyCorner/Resources/ChristaProfileResources.resx`, so it follows the same localization pattern as the rest of the app. `ChristaProfile` is a small accessor that reads those keys through `IStringLocalizerFactory` and exposes typed records/lists. The talk prose (greeting, section preambles, help text, error text, CV message) lives in `TardisConsoleRoom.resx`.
+All profile content — work history, technical skills, soft skills, awards, and volunteering — lives in `MyCorner/Resources/ChristaProfileResources.resx`, so it follows the same localization pattern as the rest of the app. `ChristaProfile` is a small accessor that reads those keys through `IStringLocalizerFactory` and exposes typed records/lists. The talk prose (greeting, section preambles, help text, error text, CV message) lives in `TardisConsoleRoom.resx`.
 
 ### 4.1 Proposed file: `MyCorner/Content/ChristaProfile.cs`
 
@@ -99,6 +101,7 @@ using MyCorner.Resources;
 namespace MyCorner.Content {
     public record WorkHistoryEntry(string Role, string Organisation, string Period, string Summary);
     public record VolunteeringEntry(string Role, string Organisation, string Period, string Summary);
+    public record AwardEntry(string Title, string Issuer, string Year, string Summary);
 
     public class ChristaProfile {
         public const string CvPath = "cv/christa-bridges-cv.pdf";
@@ -115,12 +118,17 @@ namespace MyCorner.Content {
                 (role, organisation, period, summary) =>
                     new VolunteeringEntry(role, organisation, period, summary));
 
+            Awards = ReadEntries(profile, "ChristaProfile.Awards.",
+                (title, issuer, year, summary) =>
+                    new AwardEntry(title, issuer, year, summary));
+
             Skills = ReadList(profile, "ChristaProfile.Skills.");
             SoftSkills = ReadList(profile, "ChristaProfile.SoftSkills.");
         }
 
         public IReadOnlyList<WorkHistoryEntry> WorkHistory { get; }
         public IReadOnlyList<VolunteeringEntry> Volunteering { get; }
+        public IReadOnlyList<AwardEntry> Awards { get; }
         public IReadOnlyList<string> Skills { get; }
         public IReadOnlyList<string> SoftSkills { get; }
 
@@ -156,7 +164,7 @@ namespace MyCorner.Content {
 }
 ```
 
-`ReadList` and `ReadEntries` discover content from the resx at construction time by key prefix, so adding or removing a work-history/volunteering entry or a skill is a resx-only change. Both use `GetAllStrings(includeParentCultures: true)` so the neutral resx keys are found even when the browser culture is more specific (e.g. `en-GB`). The `CvPath`/`CvFileName` constants stay in code because they are file paths, not localizable prose.
+`ReadList` and `ReadEntries` discover content from the resx at construction time by key prefix, so adding or removing a work-history/volunteering/award entry or a skill is a resx-only change. Both use `GetAllStrings(includeParentCultures: true)` so the neutral resx keys are found even when the browser culture is more specific (e.g. `en-GB`). The `CvPath`/`CvFileName` constants stay in code because they are file paths, not localizable prose.
 
 ### 4.2 Proposed resource file: `MyCorner/Resources/ChristaProfileResources.resx`
 
@@ -172,6 +180,10 @@ Add a marker class `MyCorner/Resources/ChristaProfileResources.cs` (same pattern
 | `ChristaProfile.Volunteering.{nn}.Organisation` | Organisation for entry `nn` |
 | `ChristaProfile.Volunteering.{nn}.Period` | Dates for entry `nn` |
 | `ChristaProfile.Volunteering.{nn}.Summary` | Short description for entry `nn` |
+| `ChristaProfile.Awards.{nn}.Title` | Award or recognition name for entry `nn` |
+| `ChristaProfile.Awards.{nn}.Issuer` | Awarding organisation/body for entry `nn` |
+| `ChristaProfile.Awards.{nn}.Year` | Year received for entry `nn` |
+| `ChristaProfile.Awards.{nn}.Summary` | Short description of the award for entry `nn` |
 | `ChristaProfile.Skills.{nn}` | Technical skill `nn` |
 | `ChristaProfile.SoftSkills.{nn}` | Soft skill `nn` |
 
@@ -192,6 +204,18 @@ Example entries:
 <data name="ChristaProfile.WorkHistory.01.Summary" xml:space="preserve">
   <value>TODO: Short summary of responsibilities and impact.</value>
 </data>
+<data name="ChristaProfile.Awards.01.Title" xml:space="preserve">
+  <value>TODO: Award name</value>
+</data>
+<data name="ChristaProfile.Awards.01.Issuer" xml:space="preserve">
+  <value>TODO: Awarding organisation</value>
+</data>
+<data name="ChristaProfile.Awards.01.Year" xml:space="preserve">
+  <value>TODO: Year</value>
+</data>
+<data name="ChristaProfile.Awards.01.Summary" xml:space="preserve">
+  <value>TODO: Short summary of what the award recognises.</value>
+</data>
 <data name="ChristaProfile.Skills.01" xml:space="preserve">
   <value>C# / .NET</value>
 </data>
@@ -205,6 +229,7 @@ Response prose is added under new keys, for example:
 - `TardisConsoleRoom.TalkWorkHistoryHeader` — work-history preamble.
 - `TardisConsoleRoom.TalkSkillsHeader` — technical-skills preamble.
 - `TardisConsoleRoom.TalkSoftSkillsHeader` — soft-skills preamble.
+- `TardisConsoleRoom.TalkAwardsHeader` — awards/recognitions preamble.
 - `TardisConsoleRoom.TalkVolunteeringHeader` — volunteering preamble.
 - `TardisConsoleRoom.TalkCurrentProject` — current-project response.
 - `TardisConsoleRoom.TalkCvMessage` — CV message with the download anchor, using format placeholders for `CvPath`, `CvFileName`, and the display name.
@@ -291,6 +316,8 @@ RegisterCommands(talkVerbs, args => {
             Task.FromResult(CommandResult.Succeeded(BuildSkillsText())),
         "softskills" or "soft" or "interpersonal" =>
             Task.FromResult(CommandResult.Succeeded(BuildSoftSkillsText())),
+        "awards" or "achievements" or "honours" or "honors" =>
+            Task.FromResult(CommandResult.Succeeded(BuildAwardsText())),
         "volunteering" or "volunteer" or "community" =>
             Task.FromResult(CommandResult.Succeeded(BuildVolunteeringText())),
         "project" or "current" or "working" or "wip" or "now" =>
@@ -328,6 +355,7 @@ private string BuildEverythingText() {
         BuildWorkHistoryText(),
         BuildSkillsText(),
         BuildSoftSkillsText(),
+        BuildAwardsText(),
         BuildVolunteeringText(),
         Room["TardisConsoleRoom.TalkCurrentProject"].Value,
         BuildCvMessage(),
@@ -339,7 +367,7 @@ protected override string GetLocationSpecificHelp() {
 }
 ```
 
-`BuildWorkHistoryText`, `BuildSkillsText`, `BuildSoftSkillsText`, and `BuildVolunteeringText` combine the localized header with `profile.WorkHistory`, `profile.Skills`, `profile.SoftSkills`, and `profile.Volunteering` respectively. `BuildEverythingText` composes every section (including `BuildCvMessage`) and deliberately does not call `downloadFile`; only `talk cv` and the `cv` shortcut call `DownloadCvAsync`. `whoami`/`about` reuse the intro string. All user-visible prose remains in resx.
+`BuildWorkHistoryText`, `BuildSkillsText`, `BuildSoftSkillsText`, `BuildAwardsText`, and `BuildVolunteeringText` combine the localized header with `profile.WorkHistory`, `profile.Skills`, `profile.SoftSkills`, `profile.Awards`, and `profile.Volunteering` respectively. `BuildEverythingText` composes every section (including `BuildCvMessage`) and deliberately does not call `downloadFile`; only `talk cv` and the `cv` shortcut call `DownloadCvAsync`. `whoami`/`about` reuse the intro string. All user-visible prose remains in resx.
 
 ### 6.2 `MyCorner/Content/ChristaProfile.cs` and `MyCorner/Resources/ChristaProfileResources.resx`
 New localized accessor and resource file as in §4.1-§4.2.
@@ -381,7 +409,7 @@ New binary asset (supplied separately).
 - **No argument:** `talk`/`ask`/`chat` print the greeting/menu, not an error; `whoami`/`about` print the same intro.
 - **Unknown topic:** echo is HTML-encoded; response lists valid topics.
 - **Case differences:** normalised via `ToLowerInvariant()`.
-- **Multi-word input:** parser splits on first space only (`Split(' ', 2)`), so `talk work history` yields topic `work` and ignores `history`. This matches existing behaviour (e.g. `view project name` joins args) — if multi-word topics are wanted later, join args with a space before matching. The spec deliberately keeps single-token topics for simplicity; all canonical topics (`history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, `everything`) are single tokens.
+- **Multi-word input:** parser splits on first space only (`Split(' ', 2)`), so `talk work history` yields topic `work` and ignores `history`. This matches existing behaviour (e.g. `view project name` joins args) — if multi-word topics are wanted later, join args with a space before matching. The spec deliberately keeps single-token topics for simplicity; all canonical topics (`history`, `skills`, `softskills`, `awards`, `volunteering`, `project`, `cv`, `everything`) are single tokens.
 - **Everything:** `talk everything` composes all sections, including the CV link, but does not auto-download. Use `talk cv` or `cv` to download the PDF.
 - **Programmatic download blocked:** printed anchor remains usable.
 - **Missing CV file:** link returns 404; build still succeeds. Acceptance criteria require the file to be present.
@@ -405,7 +433,7 @@ New binary asset (supplied separately).
 The `move-ui-strings-to-resx` refactor has already landed on `master`, so this feature must follow it from the start:
 
 - Add all new prose/help/error/CV-message strings (including the help entries for `talk`, `cv`, `whoami`, and `about`) to `MyCorner/Resources/TardisConsoleRoom.resx` and read them through the existing `IStringLocalizer Room` field in `TARDISConsoleRoom`.
-- Put all profile content (work history, volunteering, skills, soft skills) in `MyCorner/Resources/ChristaProfileResources.resx`; `ChristaProfile.cs` holds only the typed records/accessor and the non-localizable `CvPath`/`CvFileName` constants.
+- Put all profile content (work history, technical skills, soft skills, awards, volunteering) in `MyCorner/Resources/ChristaProfileResources.resx`; `ChristaProfile.cs` holds only the typed records/accessor and the non-localizable `CvPath`/`CvFileName` constants.
 - Do not hardcode user-visible profile strings in `ChristaProfile.cs`; the resx is the single source of truth for that content.
 - Do not add a second copy of the strings in code or introduce a second localization mechanism.
 - No new culture/language files are in scope; only add keys to the existing resource file.
@@ -451,12 +479,13 @@ All files live under `MyCorner.Tests/WhenUsingTalkCommands/`. Each `And*.cs` fil
 - `ThenItPrintsTheWorkHistory` — `history`/`work`/`experience`/`jobs`/`career` under each verb print the work-history content.
 - `ThenItPrintsTheSkills` — `skills`/`tech`/`stack`/`technologies` under each verb print the skills content.
 - `ThenItPrintsTheSoftSkills` — `softskills`/`soft`/`interpersonal` under each verb print the soft-skills content.
+- `ThenItPrintsTheAwards` — `awards`/`achievements`/`honours`/`honors` under each verb print the awards content.
 - `ThenItPrintsTheVolunteering` — `volunteering`/`volunteer`/`community` under each verb print the volunteering content.
 - `ThenItPrintsTheCurrentProject` — `project`/`current`/`working`/`wip`/`now` under each verb print the current-project response.
 - `ThenItMatchesTopicsCaseInsensitively` — e.g. `TALK`, `Skills`.
 
 **`AndUsingTheEverythingTopic.cs`**
-- `ThenItPrintsEverySection` — `everything`/`all` under each verb include work history, skills, soft skills, volunteering, current project, and the CV message.
+- `ThenItPrintsEverySection` — `everything`/`all` under each verb include work history, technical skills, soft skills, awards, volunteering, current project, and the CV message.
 - `ThenItDoesNotTriggerADownload` — `talk everything` does not invoke `downloadFile`.
 
 **`AndDownloadingTheCv.cs`**
@@ -481,7 +510,8 @@ All files live under `MyCorner.Tests/WhenUsingTalkCommands/`. Each `And*.cs` fil
 **`AndAccessingTheProfile.cs`**
 - `ThenTheProfileHasWorkHistory` — work-history content is not empty.
 - `ThenTheProfileHasSkills` — technical- and soft-skill content is not empty.
-- `ThenTheProfileMatchesTheResx` — profile entries and skills match the values from `ChristaProfileResources.resx` rather than inline literals.
+- `ThenTheProfileHasAwards` — awards content is not empty.
+- `ThenTheProfileMatchesTheResx` — profile entries, awards, and skills match the values from `ChristaProfileResources.resx` rather than inline literals.
 - `ThenTheProfileDiscoversResxEntries` — profile collection counts match the number of matching keys in the resx, proving content is discovered rather than enumerated in code.
 
 Use parameterized tests (e.g. NUnit `[TestCase]`/`[TestCaseSource]`) for alias/verb combinations rather than duplicating test bodies.
@@ -520,14 +550,14 @@ dotnet publish MyCorner -c Release
 
 ## 13. Acceptance criteria
 
-- [ ] `MyCorner/Content/ChristaProfile.cs` exists and exposes localized work-history/volunteering/skills/soft-skills collections plus CV metadata constants (`CvPath`, `CvFileName`).
+- [ ] `MyCorner/Content/ChristaProfile.cs` exists and exposes localized work-history/technical-skills/soft-skills/awards/volunteering collections plus CV metadata constants (`CvPath`, `CvFileName`).
 - [ ] `MyCorner/Resources/ChristaProfileResources.resx` (with its marker class) contains all profile content, and `ChristaProfile.cs` contains no user-visible profile string literals.
-- [ ] Adding or removing a work-history/volunteering entry or skill requires only `ChristaProfileResources.resx` edits; no `ChristaProfile.cs` changes.
+- [ ] Adding or removing a work-history/volunteering/award entry or skill requires only `ChristaProfileResources.resx` edits; no `ChristaProfile.cs` changes.
 - [ ] `MyCorner/Resources/TardisConsoleRoom.resx` contains the new `TardisConsoleRoom.Talk*` keys and an extended `TardisConsoleRoom.Help` value.
-- [ ] `TARDISConsoleRoom` registers `talk`/`ask`/`chat` and handles `intro`, `history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, and `everything` topics using localized strings.
+- [ ] `TARDISConsoleRoom` registers `talk`/`ask`/`chat` and handles `intro`, `history`, `skills`, `softskills`, `awards`, `volunteering`, `project`, `cv`, and `everything` topics using localized strings.
 - [ ] `TARDISConsoleRoom` registers the top-level `cv` shortcut and the `whoami`/`about` aliases.
 - [ ] The `project` shortcut prints the current-project response; `cv` behaves like `talk cv`; `whoami`/`about` behave like `talk`.
-- [ ] `help` in the TARDIS Console Room lists `talk [topic]` plus all valid topics (`history`, `skills`, `softskills`, `volunteering`, `project`, `cv`, `everything`), and the `cv` and `whoami`/`about` shortcuts.
+- [ ] `help` in the TARDIS Console Room lists `talk [topic]` plus all valid topics (`history`, `skills`, `softskills`, `awards`, `volunteering`, `project`, `cv`, `everything`), and the `cv` and `whoami`/`about` shortcuts.
 - [ ] In rooms other than the TARDIS Console Room (e.g. the Project Workshop), `talk`/`ask`/`chat`, `cv`, `whoami`, and `about` are not registered and produce the generic unknown-command message.
 - [ ] Unknown topics produce a helpful, HTML-safe message listing valid topics.
 - [ ] `wwwroot/scripts/openInNewTab.js` exposes `window.downloadFile`.
