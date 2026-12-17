@@ -117,18 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="ChristaProfile.Education.01.Qualification" xml:space="preserve">
-    <value>TODO: Qualification or course</value>
-  </data>
-  <data name="ChristaProfile.Education.01.Institution" xml:space="preserve">
-    <value>TODO: Institution</value>
-  </data>
-  <data name="ChristaProfile.Education.01.Period" xml:space="preserve">
-    <value>TODO: Period</value>
-  </data>
-  <data name="ChristaProfile.Education.01.Summary" xml:space="preserve">
-    <value>TODO: Short summary of the education entry.</value>
-  </data>
   <data name="ChristaProfile.WorkHistory.01.Role" xml:space="preserve">
     <value>Software Engineer</value>
   </data>
@@ -279,5 +267,47 @@ Some of the things I'm most proud of include expanding out of my core role by su
   </data>
   <data name="ChristaProfile.SoftSkills.01" xml:space="preserve">
     <value>Public speaking</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Qualification" xml:space="preserve">
+    <value>BSc Digital and Technology Solutions (Software Engineering Specialism), First Class With Honours</value>
+  </data>
+  <data name="ChristaProfile.Education.02.Qualification" xml:space="preserve">
+    <value>Level 3 Extended Diploma, IT Practitioners</value>
+  </data>
+  <data name="ChristaProfile.Education.03.Qualification" xml:space="preserve">
+    <value>GCSEs</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Institution" xml:space="preserve">
+    <value>University of Wolverhampton</value>
+  </data>
+  <data name="ChristaProfile.Education.02.Institution" xml:space="preserve">
+    <value>Shrewsbury College</value>
+  </data>
+  <data name="ChristaProfile.Education.03.Institution" xml:space="preserve">
+    <value>Belvidere School</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Period" xml:space="preserve">
+    <value>2020-2024</value>
+  </data>
+  <data name="ChristaProfile.Education.02.Period" xml:space="preserve">
+    <value>2018-2020</value>
+  </data>
+  <data name="ChristaProfile.Education.03.Period" xml:space="preserve">
+    <value>2013-2018</value>
+  </data>
+  <data name="ChristaProfile.Education.01.Summary" xml:space="preserve">
+    <value>The degree I completed alongside working full-time at PebblePad. Examples of modules include Introductory Programming and Problem Solving, Internet Software Architecture, Cybersecurity Architecture and Operations, Object-Oriented Design and Programming, Distributed and Cloud Systems Programming, and Secure Mobile Application Development.
+
+For my final year project, I explored how companies handle localisation efficiently and proposed a solution for PebblePad.</value>
+  </data>
+  <data name="ChristaProfile.Education.02.Summary" xml:space="preserve">
+    <value>Distinction across all units. Examples of units include Communication and Employability Skills for IT, Organisational Systems Security, Systems Analysis and Design, Event Driven Programming, Procedural Programming, Database Design, Developing Computer Games, and Website Productions.
+
+Outside of the course, I ran a coding club at the college and was a Student Union Representative.</value>
+  </data>
+  <data name="ChristaProfile.Education.03.Summary" xml:space="preserve">
+    <value>All GCSEs between grades 9-4 (A*-C), 8 between 9-7 (A*-A).
+
+I was a School Council Governor, School Council Representative, Prefect, and was in the Geography Club.</value>
   </data>
 </root>
